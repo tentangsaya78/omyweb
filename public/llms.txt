@@ -1,0 +1,21 @@
+# Nama Bisnis
+
+> Jasa Web Design dan Web Development Profesional.
+
+## About
+ayanan desain dan pengembangan website profesional yang modern, responsif, dan dirancang sesuai kebutuhan bisnis.
+
+## Services
+- Website Development
+- Web Application Development
+- Onlineshop
+- Business Email
+- Web Security
+- Website Maintenance
+
+## Main Pages
+- [Home](https://domainkamu.com/)
+- [Services](https://domainkamu.com/layanan)
+- [Portfolio](https://domainkamu.com/portofolio)
+- [About](https://domainkamu.com/tentang-kami)
+- [Contact](https://domainkamu.com/contact)

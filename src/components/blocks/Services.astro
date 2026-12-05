@@ -18,6 +18,14 @@ const services = [
   },
   {
     number: "03",
+    title: "Onlineshop",
+    description:
+      "Platform toko online profesional untuk mengelola produk, menerima pesanan, dan mengembangkan penjualan bisnis secara digital.",
+    points: ["Katalog produk terorganisir", "IPengelolaan pesanan mudah", "Transaksi praktis dan aman"],
+    featured: false,
+  },
+   {
+    number: "04",
     title: "Website Kustom",
     description:
       "Solusi digital dengan fitur dan alur kerja yang dirancang sesuai kebutuhan bisnis.",
@@ -41,14 +49,14 @@ const services = [
       </p>
     </header>
 
-    <div class="grid gap-4 md:grid-cols-3">
+    <div class="grid gap-4 md:grid-cols-4">
       {services.map((service) => (
         <article
           class:list={[
-            "flex min-h-64 flex-col p-6 sm:p-7 rounded-xl",
+            "flex min-h-64 flex-col p-6 sm:p-7 rounded-xl border",
             service.featured
-              ? "bg-primary text-primary-foreground"
-              : "bg-muted/70 text-foreground",
+              ? "bg-primary text-primary-foreground border-primary-accent"
+              : "bg-muted/70 text-foreground border-primary/20",
           ]}
         >
           <p
