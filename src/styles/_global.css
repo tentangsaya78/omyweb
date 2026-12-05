@@ -15,6 +15,13 @@
   --text-6xl: clamp(3.75rem, 3rem + 3.75vw, 5rem);
 }
 
+@media (max-width: 639px) {
+  :root {
+    --text-sm: 1rem;
+    --text-base: 1.0625rem;
+  }
+}
+
 body,html{
  font-family: var(--font-sans);
 }
