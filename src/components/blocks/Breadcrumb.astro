@@ -1,0 +1,46 @@
+---
+interface Crumb {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  items: Crumb[];
+}
+
+const { items } = Astro.props;
+const breadcrumbs = [{ label: "Beranda", href: "/" }, ...items];
+const breadcrumbData = Astro.site
+  ? {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: breadcrumbs.map((item, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: item.label,
+        item: new URL(item.href, Astro.site).href,
+      })),
+    }
+  : undefined;
+---
+
+<nav aria-label="Breadcrumb" class="mb-7 text-sm">
+  <ol class="flex flex-wrap items-center gap-2 text-muted-foreground">
+    {breadcrumbs.map((item, index) => (
+      <li class="inline-flex items-center gap-2">
+        {index > 0 && <span aria-hidden="true">/</span>}
+        {index === breadcrumbs.length - 1 ? (
+          <span aria-current="page" class="text-foreground">{item.label}</span>
+        ) : (
+          <a href={item.href} class="transition-colors hover:text-foreground">
+            {item.label}
+          </a>
+        )}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+{breadcrumbData && (
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbData)} />
+)}

@@ -1,0 +1,87 @@
+---
+import { getCollection } from "astro:content";
+import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
+import Layout from "@/layouts/Layout.astro";
+
+const posts = (await getCollection("blog")).sort(
+  (first, second) =>
+    second.data.pubDate.valueOf() - first.data.pubDate.valueOf() ||
+    first.data.order - second.data.order,
+).slice(0, 5);
+
+const dateFormatter = new Intl.DateTimeFormat("id-ID", {
+  day: "numeric",
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+---
+
+<Layout
+  title="Blog Omyweb — Website, Astro, dan WordPress"
+  description="Artikel praktis tentang membuat website yang lebih bermakna, memilih Astro, dan mengelola website bisnis dengan WordPress."
+>
+  <main class="px-4 pb-16 pt-32 sm:px-6 md:pb-20 md:pt-40">
+    <div class="mx-auto max-w-6xl">
+      <Breadcrumb items={[{ label: "Blog", href: "/blog/" }]} />
+
+      <header class="mb-10 max-w-3xl md:mb-14">
+        <p class="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-primary">
+          Catatan Omyweb
+        </p>
+        <h1 class="blog-title text-balance text-foreground">
+          Wawasan tentang website dan teknologi
+        </h1>
+        <p class="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Panduan praktis untuk membangun website yang punya tujuan, memahami pilihan teknologi, dan mengelola konten dengan lebih terarah.
+        </p>
+      </header>
+
+      <section aria-labelledby="blog-list-title" class="max-w-5xl">
+        <h2 id="blog-list-title" class="sr-only">Artikel terbaru</h2>
+        <ol class="divide-y divide-border/70 border-y border-border/70">
+          {posts.map((post) => (
+            <li>
+              <article class="grid gap-3 py-6 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-8 sm:py-8">
+                <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted-foreground sm:flex-col sm:items-start sm:gap-2">
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {dateFormatter.format(post.data.pubDate)}
+                  </time>
+                  <span aria-hidden="true" class="sm:hidden">·</span>
+                  <span>{post.data.category}</span>
+                </div>
+                <div>
+                  <h3 class="text-xl font-medium leading-snug text-foreground sm:text-2xl">
+                    <a
+                      href={`/blog/${post.id}/`}
+                      class="transition-colors hover:text-primary"
+                    >
+                      {post.data.title}
+                    </a>
+                  </h3>
+                  <p class="mt-2 max-w-3xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+                    {post.data.description}
+                  </p>
+                  <a
+                    href={`/blog/${post.id}/`}
+                    class="mt-4 inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-primary"
+                    aria-label={`Baca artikel: ${post.data.title}`}
+                  >
+                    Baca artikel <span aria-hidden="true">→</span>
+                  </a>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ol>
+      </section>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .blog-title {
+    font-size: var(--text-3xl);
+    line-height: 1.2;
+  }
+</style>

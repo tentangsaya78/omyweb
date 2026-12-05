@@ -1,0 +1,86 @@
+---
+const steps = [
+  {
+    number: "01",
+    title: "Diskusi kebutuhan",
+    description: "Kita bahas tujuan, target pengguna, dan kebutuhan utama website.",
+  },
+  {
+    number: "02",
+    title: "Desain tampilan",
+    description: "Struktur dan visual dirancang agar selaras dengan karakter bisnis Anda.",
+  },
+  {
+    number: "03",
+    title: "Pengembangan",
+    description: "Desain diwujudkan menjadi website yang responsif dan optimal.",
+  },
+  {
+    number: "04",
+    title: "Siap diluncurkan",
+    description: "Website diuji, disempurnakan, lalu siap digunakan oleh pelanggan.",
+  },
+];
+---
+
+<section id="process" class="px-4 py-10 sm:px-6 md:py-14">
+  <div class="mx-auto max-w-6xl">
+    <header class="mx-auto mb-8 max-w-2xl text-center md:mb-10">
+      <p class="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-primary">
+        Alur kerja
+      </p>
+      <h2 class="text-balance text-3xl font-semibold leading-tight text-primary sm:text-4xl">
+        Dari ide hingga siap online
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+        Proses yang jelas membantu setiap tahap berjalan terarah, transparan, dan sesuai kebutuhan.
+      </p>
+    </header>
+
+    <ol class="process-steps grid gap-8 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+      {steps.map((step) => (
+        <li class="relative flex gap-4 lg:flex-col lg:items-center lg:gap-5">
+          <span class="relative z-10 flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-border bg-background text-[10px] font-medium text-primary">
+            {step.number}
+          </span>
+          <div class="pt-1 lg:pt-0 lg:text-center">
+            <h3 class="text-sm font-semibold text-foreground">{step.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-muted-foreground sm:text-sm">
+              {step.description}
+            </p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process-steps {
+    position: relative;
+  }
+
+  @media (max-width: 639px) {
+    .process-steps::before {
+      position: absolute;
+      top: 1.125rem;
+      bottom: 1.125rem;
+      left: 1.125rem;
+      width: 1px;
+      background: var(--border);
+      content: "";
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .process-steps::before {
+      position: absolute;
+      top: 1.125rem;
+      right: 12.5%;
+      left: 12.5%;
+      height: 1px;
+      background: var(--border);
+      content: "";
+    }
+  }
+</style>

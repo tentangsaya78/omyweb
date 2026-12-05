@@ -1,0 +1,120 @@
+---
+const technologies = [
+  { name: "Astro", logo: "/logotech/astro.svg", dark: true },
+  { name: "Nuxt", logo: "/logotech/nuxt.svg" },
+  { name: "WordPress", logo: "/logotech/wordpress.svg" },
+  { name: "Tailwind CSS", logo: "/logotech/tailwind.svg" },
+  { name: "Vue.js", logo: "/logotech/vue.svg" },
+  { name: "Alpine.js", logo: "/logotech/alpinejs.svg" },
+];
+---
+
+<section class="py-8 sm:py-10" aria-labelledby="tech-title">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="mb-6 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="mb-2 text-xs font-medium uppercase tracking-[0.18em] text-primary">
+          Tools &amp; teknologi
+        </p>
+        <h2 id="tech-title" class="text-xl font-semibold text-foreground sm:text-2xl">
+          Dipilih sesuai kebutuhan project
+        </h2>
+      </div>
+      <p class="max-w-sm text-xs leading-relaxed text-muted-foreground sm:text-right sm:text-sm">
+        Teknologi yang digunakan dalam berbagai project, dari website bisnis hingga platform kustom.
+      </p>
+    </div>
+
+    <div
+      class="tech-marquee border-y border-border/70 py-4"
+      role="region"
+      aria-label="Teknologi yang digunakan"
+    >
+      <div class="tech-track">
+        {Array.from({ length: 2 }).map((_, copyIndex) => (
+          <ul class="tech-list" aria-hidden={copyIndex === 1 ? "true" : undefined}>
+            {technologies.map((technology) => (
+              <li class="tech-item">
+                <span
+                  class:list={[
+                    "flex h-10 w-10 shrink-0 items-center justify-center rounded-lg",
+                    technology.dark && "bg-[#17191e]",
+                  ]}
+                >
+                  <img
+                    src={technology.logo}
+                    alt=""
+                    aria-hidden="true"
+                    class="max-h-6 max-w-7 object-contain"
+                    loading="lazy"
+                  />
+                </span>
+                <span class="whitespace-nowrap text-sm font-medium text-foreground/80">
+                  {technology.name}
+                </span>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tech-marquee {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  }
+
+  .tech-track,
+  .tech-list,
+  .tech-item {
+    display: flex;
+    align-items: center;
+  }
+
+  .tech-track {
+    width: max-content;
+    animation: tech-marquee 32s linear infinite;
+  }
+
+  .tech-list {
+    flex-shrink: 0;
+    gap: 2rem;
+    margin: 0;
+    padding: 0 2rem 0 0;
+    list-style: none;
+  }
+
+  .tech-item {
+    gap: 0.75rem;
+  }
+
+  .tech-marquee:hover .tech-track {
+    animation-play-state: paused;
+  }
+
+  @keyframes tech-marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tech-marquee {
+      overflow-x: auto;
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    .tech-track {
+      animation: none;
+    }
+
+    .tech-list[aria-hidden="true"] {
+      display: none;
+    }
+  }
+</style>

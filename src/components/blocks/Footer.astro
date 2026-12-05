@@ -1,0 +1,50 @@
+---
+const currentYear = new Date().getFullYear();
+const isHome = Astro.url.pathname === "/";
+
+const links = [
+  { label: "Home", href: "/" },
+  { label: "Project", href: "/project" },
+  { label: "Blog", href: "/blog" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+---
+
+<footer id="footer" class="px-4 pb-6 pt-8 sm:px-6">
+  <div class="mx-auto max-w-6xl">
+    <div class="flex flex-col justify-between gap-8 border-b border-border/70 pb-8 md:flex-row md:items-center">
+      <a href="/" class="flex items-center gap-3" aria-label="Omyweb — Beranda">
+        <img src="/logo.svg" alt="" class="h-9 w-9 object-contain" />
+        <span>
+          <span class="block text-sm font-semibold text-foreground">
+            Omyweb
+          </span>
+          <span class="mt-0.5 block text-xs text-muted-foreground">
+            Web Design &amp; Development
+          </span>
+        </span>
+      </a>
+
+      <nav aria-label="Navigasi footer">
+        <ul class="flex flex-wrap gap-x-5 gap-y-3">
+          {links.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                class="text-xs text-muted-foreground transition hover:text-primary"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="flex flex-col gap-2 pt-5 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+      <p>&copy; {currentYear} Omyweb. Hak cipta dilindungi.</p>
+      <p>Dirancang dan dikembangkan dengan cermat.</p>
+    </div>
+  </div>
+</footer>

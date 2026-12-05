@@ -1,0 +1,289 @@
+---
+import { projects } from "@/data/project";
+import SectionTitle from "@/components/blocks/SectionTitle.astro";
+import Button from "@/components/starwind/button/Button.astro";
+import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
+
+interface Props {
+  limit?: number;
+  title?: string;
+  description?: string;
+  showAllLink?: boolean;
+  pageTop?: boolean;
+}
+
+const {
+  limit,
+  title = "Project Pilihan",
+  description = "Beberapa project pilihan yang saya rancang dan kembangkan untuk membantu bisnis menyampaikan nilai mereka secara lebih jelas.",
+  showAllLink = false,
+  pageTop = false,
+} = Astro.props;
+
+const visibleProjects = limit ? projects.slice(0, limit) : projects;
+---
+
+<section
+  id="projects"
+  class:list={["px-4 py-10 sm:px-6 md:py-14", pageTop && "projects-page-top"]}
+>
+  <div class="mx-auto max-w-6xl">
+    {pageTop && <Breadcrumb items={[{ label: "Project", href: "/project/" }]} />}
+    <SectionTitle
+      title={title}
+      description={description}
+      align={pageTop ? "left" : "center"}
+      titleClass={pageTop ? "text-foreground" : ""}
+      class="mb-8 md:mb-10"
+    />
+
+    <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
+      {visibleProjects.map((project) => (
+        <button
+          type="button"
+          class="cursor-pointer group flex h-full w-full flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          data-project-trigger={project.id}
+          aria-label={`Lihat detail ${project.title}`}
+          aria-haspopup="dialog"
+          aria-expanded="false"
+        >
+          <span class="relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-muted/40">
+            <img
+              src={project.image}
+              alt={`Tampilan website ${project.title}`}
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+              loading="lazy"
+              decoding="async"
+            />
+          </span>
+          <span class="flex flex-1 items-baseline justify-between gap-3 pt-3">
+            <span class="text-sm leading-snug text-foreground">{project.title}</span>
+            <span class="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
+              <span>PageSpeed</span>
+              <span class="text-green-600">{project.pagespeed || "-"}</span>
+            </span>
+          </span>
+        </button>
+      ))}
+    </div>
+
+    {showAllLink && (
+      <div class="mt-12 text-center">
+        <Button
+          href="/project/"
+          variant="primary"
+          class="inline-flex items-center gap-2 rounded-full"
+        >
+          Lihat semua project <span aria-hidden="true">&rarr;</span>
+        </Button>
+      </div>
+    )}
+  </div>
+
+  <div class="project-drawer fixed inset-0 z-50 hidden" data-project-drawer aria-hidden="true">
+    <button
+      type="button"
+      class="project-backdrop absolute inset-0 h-full w-full cursor-default bg-slate-950/50"
+      data-project-close
+      aria-label="Tutup detail project"
+      tabindex="-1"
+    ></button>
+    <aside
+      class="project-panel absolute inset-y-0 right-0 flex w-full max-w-xl flex-col overflow-y-auto bg-background shadow-xl"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="project-detail-title"
+      tabindex="-1"
+      data-project-panel
+    >
+      <button
+        type="button"
+        class="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center text-foreground/75 transition hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        data-project-close
+        aria-label="Tutup detail project"
+      >
+        <svg aria-hidden="true" viewBox="0 0 24 24" class="h-5 w-5" fill="none">
+          <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+      </button>
+      <div class="project-detail-content flex-1 px-5 pb-8 pt-16 sm:px-8 sm:pb-10 sm:pt-16" data-project-content>
+        <p class="text-muted-foreground">Pilih project untuk melihat detailnya.</p>
+      </div>
+    </aside>
+  </div>
+
+  {visibleProjects.map((project) => (
+    <template id={`project-detail-${project.id}`}>
+      <img
+        src={project.image}
+        alt={`Tampilan website ${project.title}`}
+        class="mb-6 aspect-[16/10] w-full rounded-lg object-cover"
+      />
+      <p class="mb-2 text-xs text-muted-foreground">{project.category} · {project.year}</p>
+      <h2 id="project-detail-title" class="mb-4 text-xl font-medium leading-snug text-foreground">
+        {project.title}
+      </h2>
+      <div class="project-description space-y-3 text-sm leading-relaxed text-muted-foreground" set:html={project.desc} />
+      <div class="mt-6">
+        <h3 class="mb-2 text-xs font-medium text-muted-foreground">Teknologi</h3>
+        <ul class="flex flex-wrap gap-x-2 gap-y-1 text-xs text-foreground/80">
+          {project.tech.map((technology) => <li>{technology}</li>)}
+        </ul>
+      </div>
+      <div class="mt-6 flex items-center justify-between gap-4 border-t border-border/60 pt-4">
+        <p class="text-xs text-muted-foreground">
+          PageSpeed <span class="ml-1 font-medium text-green-600">{project.pagespeed || "-"}</span>
+        </p>
+        <a
+          href={project.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-xs text-foreground underline decoration-border underline-offset-4 transition hover:text-primary"
+        >
+          Kunjungi website
+        </a>
+      </div>
+    </template>
+  ))}
+</section>
+
+<script>
+  const drawer = document.querySelector<HTMLElement>("[data-project-drawer]");
+  const panel = document.querySelector<HTMLElement>("[data-project-panel]");
+  const content = document.querySelector<HTMLElement>("[data-project-content]");
+
+  if (!drawer || !panel || !content) {
+    throw new Error("Project drawer markup is incomplete.");
+  }
+
+  let activeTrigger: HTMLButtonElement | null = null;
+  let previousBodyOverflow = "";
+  let closeTimer: number | undefined;
+
+  function closeDrawer() {
+    if (drawer.classList.contains("hidden") || drawer.classList.contains("is-closing")) return;
+
+    drawer.classList.remove("is-open");
+    drawer.classList.add("is-closing");
+    drawer.setAttribute("aria-hidden", "true");
+    activeTrigger?.setAttribute("aria-expanded", "false");
+    closeTimer = window.setTimeout(() => {
+      drawer.classList.add("hidden");
+      drawer.classList.remove("is-closing");
+      document.body.style.overflow = previousBodyOverflow;
+      activeTrigger?.focus();
+      activeTrigger = null;
+    }, 280);
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-project-trigger]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      const projectId = trigger.dataset.projectTrigger;
+      if (!projectId) throw new Error("Project card is missing its project ID.");
+
+      const template = document.getElementById(`project-detail-${projectId}`);
+      if (!(template instanceof HTMLTemplateElement)) {
+        throw new Error(`Missing detail template for project "${projectId}".`);
+      }
+
+      window.clearTimeout(closeTimer);
+      activeTrigger?.setAttribute("aria-expanded", "false");
+      activeTrigger = trigger;
+      trigger.setAttribute("aria-expanded", "true");
+      content.replaceChildren(template.content.cloneNode(true));
+      const wasHidden = drawer.classList.contains("hidden");
+      drawer.classList.remove("hidden", "is-closing");
+      drawer.setAttribute("aria-hidden", "false");
+      if (wasHidden) {
+        previousBodyOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+      }
+      requestAnimationFrame(() => drawer.classList.add("is-open"));
+      panel.querySelector<HTMLButtonElement>("[data-project-close]")?.focus();
+    });
+  });
+
+  drawer.querySelectorAll<HTMLButtonElement>("[data-project-close]").forEach((button) => {
+    button.addEventListener("click", closeDrawer);
+  });
+
+  drawer.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeDrawer();
+      return;
+    }
+
+    if (event.key !== "Tab") return;
+    const focusable = panel.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+    const first = focusable.item(0);
+    const last = focusable.item(focusable.length - 1);
+
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last?.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first?.focus();
+    }
+  });
+</script>
+
+<style>
+  .projects-page-top {
+    padding-top: 8rem;
+  }
+
+  .project-drawer {
+    visibility: hidden;
+  }
+
+  .project-drawer.is-open,
+  .project-drawer.is-closing {
+    visibility: visible;
+  }
+
+  .project-backdrop {
+    opacity: 0;
+    transition: opacity 240ms ease;
+  }
+
+  .project-drawer.is-open .project-backdrop {
+    opacity: 1;
+  }
+
+  .project-panel {
+    transform: translateX(100%);
+    transition: transform 280ms ease;
+  }
+
+  .project-drawer.is-open .project-panel {
+    transform: translateX(0);
+  }
+
+  .project-drawer.is-closing .project-backdrop {
+    opacity: 0;
+  }
+
+  .project-drawer.is-closing .project-panel {
+    transform: translateX(100%);
+  }
+
+  .project-description :global(p + p) {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 768px) {
+    .projects-page-top {
+      padding-top: 10rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .project-backdrop,
+    .project-panel {
+      transition-duration: 0.01ms;
+    }
+  }
+</style>

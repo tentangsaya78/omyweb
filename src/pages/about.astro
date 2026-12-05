@@ -1,0 +1,114 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Button from "@/components/starwind/button/Button.astro";
+import CTA from "@/components/blocks/CTA.astro";
+import TechMarquee from "@/components/blocks/TechMarquee.astro";
+import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
+---
+
+<Layout
+  title="Tentang Omyweb — Web Design & Development"
+  description="Kenali pendekatan Omyweb dalam merancang dan mengembangkan website yang jelas, responsif, dan sesuai kebutuhan bisnis."
+>
+  <main class="px-4 pb-10 pt-32 sm:px-6 md:pt-40">
+    <div class="mx-auto max-w-6xl">
+      <Breadcrumb items={[{ label: "Tentang", href: "/about/" }]} />
+    </div>
+    <section class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
+      <div class="max-w-xl">
+        <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-primary">
+          Tentang saya
+        </p>
+        <h1 class="about-title text-balance text-foreground">
+          Website yang baik dimulai dari memahami bisnis Anda.
+        </h1>
+        <p class="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
+          Saya membantu bisnis membangun kehadiran digital melalui website yang dirancang dengan tujuan—menjelaskan nilai bisnis, membangun kepercayaan, dan memudahkan pelanggan mengambil langkah berikutnya.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <Button href="/contact/" variant="primary" size="md" class="rounded-full">
+            Diskusikan project
+          </Button>
+          <Button href="/project/" variant="outline" size="md" class="rounded-full">
+            Lihat hasil kerja
+          </Button>
+        </div>
+      </div>
+
+      <figure class="relative mx-auto w-full max-w-xl md:ml-auto">
+        <div
+          aria-hidden="true"
+          class="absolute -bottom-2 -left-3 h-full w-full bg-white rounded-xl border border-primary/20  sm:-left-4"
+        ></div>
+        <img
+          src="/images/ane.jpg"
+          alt="Foto profil web designer dan developer Omyweb"
+          class="relative aspect-[4/3] w-full rounded-xl object-cover object-[58%_center]"
+          fetchpriority="high"
+        />
+        <figcaption class="mt-4 flex items-center justify-between gap-4 text-xs text-muted-foreground relative max-w-[480px]">
+          <span>Web design &amp; development</span>
+          <span class="h-px flex-1 bg-border w-full "></span>
+          <span>Wahyudi</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section class="mx-auto mt-20 max-w-6xl border-t border-border/70 pt-10 md:mt-28 md:pt-14">
+      <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+        <div>
+          <p class="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-primary">
+            Cara saya bekerja
+          </p>
+          <h2 class="max-w-sm text-balance text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
+            Bukan sekadar terlihat bagus. Harus bekerja untuk bisnis.
+          </h2>
+        </div>
+        <div class="space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <p>
+            Setiap bisnis punya cerita dan tantangan yang berbeda. Karena itu, saya tidak memulai dari tampilan yang sama untuk semua. Saya mulai dengan memahami tujuan website, siapa yang ingin dijangkau, dan informasi apa yang dibutuhkan calon pelanggan.
+          </p>
+          <p>
+            Dari sana, struktur konten dan desain disusun agar mudah dipahami. Website kemudian dikembangkan supaya nyaman digunakan di berbagai perangkat, cepat diakses, dan memberi pengunjung arah yang jelas untuk menghubungi bisnis Anda.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto mt-16 max-w-6xl md:mt-20">
+      <div class="grid gap-8 border-t border-border/70 pt-8 sm:grid-cols-3 sm:gap-6 md:pt-10">
+        <article>
+          <p class="mb-3 text-xs font-medium text-primary">01 / STRATEGI</p>
+          <h3 class="text-base font-semibold text-foreground">Mulai dari tujuan</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Setiap keputusan desain berangkat dari kebutuhan pengguna dan hasil yang ingin dicapai bisnis.
+          </p>
+        </article>
+        <article>
+          <p class="mb-3 text-xs font-medium text-primary">02 / DESAIN</p>
+          <h3 class="text-base font-semibold text-foreground">Jelas dan nyaman digunakan</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Informasi ditata dengan rapi agar pengunjung cepat memahami layanan dan tahu apa yang perlu dilakukan.
+          </p>
+        </article>
+        <article>
+          <p class="mb-3 text-xs font-medium text-primary">03 / PENGEMBANGAN</p>
+          <h3 class="text-base font-semibold text-foreground">Dibangun untuk bertumbuh</h3>
+          <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+            Teknologi dipilih sesuai kebutuhan agar website responsif, mudah dirawat, dan siap dikembangkan.
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <TechMarquee />
+  <CTA />
+</Layout>
+
+<style>
+  .about-title {
+    font-size: var(--text-3xl);
+    line-height: 1.2;
+  }
+</style>

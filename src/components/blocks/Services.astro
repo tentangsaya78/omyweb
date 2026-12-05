@@ -1,0 +1,101 @@
+---
+const services = [
+  {
+    number: "01",
+    title: "Landing Page",
+    description:
+      "Satu halaman fokus untuk memperkenalkan produk, layanan, atau kampanye bisnis Anda.",
+    points: ["Struktur fokus konversi", "Responsif di semua perangkat", "Performa cepat"],
+    featured: false,
+  },
+  {
+    number: "02",
+    title: "Company Profile",
+    description:
+      "Bangun kepercayaan pelanggan dengan profil perusahaan yang profesional dan informatif.",
+    points: ["Profil dan layanan terstruktur", "Portofolio yang meyakinkan", "Mudah dikembangkan"],
+    featured: true,
+  },
+  {
+    number: "03",
+    title: "Website Kustom",
+    description:
+      "Solusi digital dengan fitur dan alur kerja yang dirancang sesuai kebutuhan bisnis.",
+    points: ["Fitur sesuai kebutuhan", "Integrasi layanan", "Siap untuk bertumbuh"],
+    featured: false,
+  },
+];
+---
+
+<section id="services" class="px-4 py-10 sm:px-6 md:py-14">
+  <div class="mx-auto max-w-6xl">
+    <header class="mx-auto mb-8 max-w-2xl text-center md:mb-10">
+      <p class="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-primary">
+        Layanan
+      </p>
+      <h2 class="text-balance text-3xl font-semibold leading-tight text-primary sm:text-4xl">
+        Website yang tepat untuk bisnis Anda
+      </h2>
+      <p class="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+        Dari halaman promosi hingga platform khusus, pilih solusi digital yang sesuai dengan kebutuhan bisnis Anda.
+      </p>
+    </header>
+
+    <div class="grid gap-4 md:grid-cols-3">
+      {services.map((service) => (
+        <article
+          class:list={[
+            "flex min-h-64 flex-col p-6 sm:p-7 rounded-xl",
+            service.featured
+              ? "bg-primary text-primary-foreground"
+              : "bg-muted/70 text-foreground",
+          ]}
+        >
+          <p
+            class:list={[
+              "mb-5 text-xs tracking-wide",
+              service.featured ? "text-primary-foreground/70" : "text-muted-foreground",
+            ]}
+          >
+            {service.number}
+          </p>
+          <h3 class="text-lg font-semibold">{service.title}</h3>
+          <p
+            class:list={[
+              "mt-2 text-sm leading-relaxed",
+              service.featured ? "text-primary-foreground/80" : "text-muted-foreground",
+            ]}
+          >
+            {service.description}
+          </p>
+          <ul
+            class:list={[
+              "mt-5 space-y-2 text-xs",
+              service.featured ? "text-primary-foreground/90" : "text-foreground/80",
+            ]}
+          >
+            {service.points.map((point) => (
+              <li class="flex items-start gap-2">
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 16 16"
+                  class="mt-0.5 h-3.5 w-3.5 shrink-0"
+                  fill="none"
+                >
+                  <path
+                    d="m3.5 8 3 3 6-6"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                {point}
+              </li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

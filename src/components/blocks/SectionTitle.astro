@@ -1,0 +1,42 @@
+---
+// src/components/SectionTitle.astro
+interface Props {
+  title: string;
+  description?: string;
+  align?: "center" | "left";
+  titleClass?: string;
+  class?: string;
+}
+
+const {
+  title,
+  description,
+  align = "center",
+  titleClass = "",
+  class: className = "",
+} = Astro.props;
+---
+
+<div
+  class:list={[
+    "flex max-w-3xl flex-col gap-4 text-primary",
+    align === "center"
+      ? "mx-auto items-center text-center"
+      : "mx-0 items-start text-left",
+    className,
+  ]}
+>
+  <h2 class={titleClass}>
+    {title}
+  </h2>
+
+  {
+    description && (
+      <p class="max-w-4xl text-sm leading-relaxed text-pretty text-muted-foreground sm:text-base">
+        {description}
+      </p>
+    )
+  }
+
+  <slot />
+</div>

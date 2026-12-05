@@ -44,3 +44,12 @@ All commands are run from the root of the project, from a terminal:
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+
+## SEO and Vercel deployment
+
+The site is built as static pages and uses Astro's Vercel adapter. The sitemap integration generates
+`/sitemap-index.xml` during a production build when a canonical site URL is available.
+
+Set `SITE_URL` to the canonical public URL (including `https://`) in the Vercel project's
+Production environment variables. If it is not set, the Astro config uses Vercel's production
+domain. Preview deployments do not generate a sitemap by default.
