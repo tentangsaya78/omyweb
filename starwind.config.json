@@ -12,6 +12,12 @@
       "version": "3.0.4",
       "framework": "astro",
       "registry": "default"
+    },
+    {
+      "name": "carousel",
+      "version": "2.1.0",
+      "framework": "astro",
+      "registry": "default"
     }
   ],
   "tailwind": {
