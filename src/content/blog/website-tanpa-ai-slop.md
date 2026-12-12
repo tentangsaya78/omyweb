@@ -1,6 +1,7 @@
 ---
 title: "Cara Membuat Website yang Tidak Terasa seperti AI Slop"
 description: "Kenali ciri website yang terasa generik dan langkah praktis membuat situs yang lebih spesifik, jujur, dan benar-benar mewakili bisnis."
+image: "/images/blog/ai-slop.png"
 pubDate: 2026-12-05
 category: "Desain & strategi"
 order: 1

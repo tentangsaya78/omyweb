@@ -1,6 +1,7 @@
 ---
 title: "WordPress untuk Website Bisnis: Kelebihan dan Hal yang Perlu Dipertimbangkan"
 description: "Kenali kelebihan WordPress, biaya perawatan, pilihan editor, dan kapan WordPress menjadi CMS yang tepat untuk website bisnis."
+image: "/images/blog/wordpress.png"
 pubDate: 2026-12-05
 category: "CMS & pengelolaan"
 order: 3

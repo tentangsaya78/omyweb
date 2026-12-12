@@ -1,6 +1,7 @@
 ---
 title: "Astro untuk Website Bisnis: Kapan Sebaiknya Memilihnya?"
 description: "Pelajari cara kerja Astro, keunggulannya untuk website berbasis konten, batasannya, dan situasi ketika Astro cocok untuk bisnis."
+image: "/images/blog/astro.png"
 pubDate: 2026-12-05
 category: "Teknologi web"
 order: 2

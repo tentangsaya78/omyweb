@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="120" y1="80" x2="1470" y2="860" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#101B35"/>
+      <stop offset="1" stop-color="#172B4D"/>
+    </linearGradient>
+    <linearGradient id="card" x1="487" y1="180" x2="1110" y2="710" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FAFC"/>
+      <stop offset="1" stop-color="#DFE9F7"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <circle cx="1300" cy="168" r="205" fill="#2563EB" fill-opacity=".22"/>
+  <circle cx="285" cy="760" r="245" fill="#14B8A6" fill-opacity=".13"/>
+  <path d="M123 111h1354v678H123z" fill="#0B1220" fill-opacity=".32" stroke="#91A9CE" stroke-opacity=".35" stroke-width="2"/>
+  <rect x="123" y="111" width="1354" height="68" fill="#233653"/>
+  <circle cx="166" cy="145" r="9" fill="#F87171"/>
+  <circle cx="198" cy="145" r="9" fill="#FBBF24"/>
+  <circle cx="230" cy="145" r="9" fill="#34D399"/>
+  <rect x="475" y="130" width="650" height="29" rx="14.5" fill="#101B35"/>
+  <rect x="218" y="246" width="1164" height="470" rx="20" fill="url(#card)"/>
+  <rect x="274" y="298" width="270" height="14" rx="7" fill="#94A3B8"/>
+  <rect x="274" y="346" width="477" height="28" rx="14" fill="#152744"/>
+  <rect x="274" y="389" width="414" height="28" rx="14" fill="#152744"/>
+  <rect x="274" y="454" width="405" height="13" rx="6.5" fill="#94A3B8"/>
+  <rect x="274" y="480" width="346" height="13" rx="6.5" fill="#94A3B8"/>
+  <rect x="274" y="506" width="375" height="13" rx="6.5" fill="#94A3B8"/>
+  <rect x="274" y="565" width="160" height="48" rx="24" fill="#2563EB"/>
+  <path d="M943 322c0-22 18-40 40-40h192c22 0 40 18 40 40v240c0 22-18 40-40 40H983c-22 0-40-18-40-40V322Z" fill="#D6E4F7"/>
+  <circle cx="1079" cy="403" r="77" fill="#2563EB" fill-opacity=".9"/>
+  <path d="M1036 449c22-54 62-79 111-74 17 2 31 8 44 17v102H982v-11c14-15 32-27 54-34Z" fill="#14B8A6"/>
+  <circle cx="1050" cy="391" r="17" fill="#FDE68A"/>
+  <rect x="990" y="582" width="163" height="11" rx="5.5" fill="#94A3B8"/>
+  <path d="m1229 348 16 32 35 5-25 24 6 35-32-17-31 17 6-35-25-24 35-5 15-32Z" fill="#FBBF24"/>
+  <circle cx="1361" cy="673" r="7" fill="#14B8A6"/>
+  <circle cx="238" cy="673" r="7" fill="#2563EB"/>
+</svg>

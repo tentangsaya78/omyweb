@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="230" y1="48" x2="1360" y2="879" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#10152D"/>
+      <stop offset="1" stop-color="#252050"/>
+    </linearGradient>
+    <linearGradient id="planet" x1="669" y1="257" x2="1111" y2="679" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B9A7FF"/>
+      <stop offset="1" stop-color="#6A55E8"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#bg)" d="M0 0h1600v900H0z"/>
+  <circle cx="258" cy="198" r="6" fill="#fff"/>
+  <circle cx="1326" cy="246" r="8" fill="#FDE68A"/>
+  <circle cx="1265" cy="724" r="5" fill="#fff"/>
+  <circle cx="406" cy="679" r="7" fill="#fff"/>
+  <circle cx="1218" cy="166" r="4" fill="#C4B5FD"/>
+  <circle cx="800" cy="454" r="306" stroke="#A78BFA" stroke-opacity=".35" stroke-width="2"/>
+  <circle cx="800" cy="454" r="220" fill="url(#planet)"/>
+  <path d="M542 515c126-149 401-203 676-102" stroke="#FDE68A" stroke-width="16" stroke-linecap="round"/>
+  <path d="M625 260c61-63 146-102 240-102 181 0 328 147 328 328 0 35-5 69-15 101" stroke="#fff" stroke-opacity=".55" stroke-width="3" stroke-dasharray="10 18"/>
+  <path d="m798 251 126 237-126-47-126 47 126-237Z" fill="#FFF"/>
+  <path d="m798 441 126 47-126 161-126-161 126-47Z" fill="#F3F4F6"/>
+  <path d="m798 441 126 47-126 36V441Z" fill="#D1D5DB"/>
+  <path d="m798 251 126 237-126-47V251Z" fill="#E5E7EB"/>
+  <path d="M262 436c38-39 100-39 138 0s38 100 0 138-100 39-138 0-38-99 0-138Z" fill="#14B8A6" fill-opacity=".85"/>
+  <path d="M1313 470c28-29 74-29 102 0s28 74 0 102-74 29-102 0-28-73 0-102Z" fill="#F97366"/>
+  <path d="M312 470h89" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+  <path d="M1350 520h85" stroke="#fff" stroke-opacity=".75" stroke-width="3"/>
+  <path d="M329 515h46" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+  <path d="M1368 566h47" stroke="#fff" stroke-opacity=".45" stroke-width="3"/>
+  <path d="M1142 257h95v95h-95z" stroke="#FDE68A" stroke-opacity=".7" stroke-width="3" transform="rotate(18 1142 257)"/>
+  <circle cx="453" cy="281" r="17" stroke="#fff" stroke-opacity=".5" stroke-width="3"/>
+  <circle cx="1105" cy="697" r="13" stroke="#14B8A6" stroke-width="3"/>
+</svg>
