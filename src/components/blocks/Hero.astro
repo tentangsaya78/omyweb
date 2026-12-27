@@ -68,7 +68,7 @@ const {
       <img
         src="./images/device.png"
         alt="Tampilan website di laptop dan smartphone"
-        class="w-full object-contain drop-shadow-2xl"
+        class="hero-image w-full object-contain drop-shadow-2xl"
         loading="eager"
         fetchpriority="high"
         widths={[480, 720, 960]}
@@ -100,23 +100,62 @@ const {
 
 <style>
   .float-card {
-    animation: float 5s ease-in-out infinite;
+    will-change: transform;
   }
-  .float-delay {
-    animation-delay: -2.5s;
-  }
-  @keyframes float {
-    0%,
-    100% {
-      transform: translateY(0);
-    }
-    50% {
-      transform: translateY(-6px);
-    }
+  .hero-image {
+    will-change: transform;
   }
   @media (prefers-reduced-motion: reduce) {
-    .float-card {
-      animation: none;
+    .float-card,
+    .hero-image {
+      transition: none !important;
     }
   }
 </style>
+
+<script>
+  function initHeroParallax() {
+    const hero = document.querySelector('.hero-section');
+    if (!hero) return;
+
+    const image = hero.querySelector('.hero-image');
+    const cards = hero.querySelectorAll('.float-card');
+
+    const speedImage = 20;   // max pixel gerakan gambar
+    const speedCard = [10, 15]; // max pixel gerakan tiap kartu
+
+    function update(event) {
+      const rect = hero.getBoundingClientRect();
+
+      // Posisi cursor relatif terhadap center section hero
+      const centerX = rect.left + rect.width / 2;
+      const centerY = rect.top + rect.height / 2;
+      const x = (event.clientX - centerX) / (rect.width / 2); // -1 sampai 1
+      const y = (event.clientY - centerY) / (rect.height / 2); // -1 sampai 1
+
+      // Batasi agar tidak melebihi -1 sampai 1
+      const clampedX = Math.max(-1, Math.min(1, x));
+      const clampedY = Math.max(-1, Math.min(1, y));
+
+      if (image) {
+        image.style.transform = `translate(${clampedX * speedImage}px, ${clampedY * speedImage * 0.6}px)`;
+      }
+
+      cards.forEach((card, index) => {
+        const s = speedCard[index] ?? speedCard[0];
+        card.style.transform = `translate(${clampedX * s}px, ${clampedY * s * 0.6}px)`;
+      });
+    }
+
+    // Aktifkan hanya saat mouse berada di dalam hero section
+    hero.addEventListener('mousemove', update);
+
+    // Reset transform saat mouse keluar dari hero
+    hero.addEventListener('mouseleave', () => {
+      if (image) image.style.transform = '';
+      cards.forEach((card) => (card.style.transform = ''));
+    });
+  }
+
+  initHeroParallax();
+</script>

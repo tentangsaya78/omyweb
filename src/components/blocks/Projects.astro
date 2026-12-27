@@ -37,31 +37,30 @@ const visibleProjects = limit ? projects.slice(0, limit) : projects;
       class="mb-8 md:mb-10 max-w-3xl"
     />
 
-
     <div class="grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {visibleProjects.map((project) => (
         <button
           type="button"
-          class="cursor-pointer group flex h-full w-full flex-col text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+          class="cursor-pointer group flex h-full w-full flex-col text-left rounded-xl bg-muted/10 transition-all duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           data-project-trigger={project.id}
           aria-label={`Lihat detail ${project.title}`}
           aria-haspopup="dialog"
           aria-expanded="false"
         >
-          <span class="relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-muted/40">
+          <span class="relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-muted/40 group-hover:bg-transparent">
             <img
               src={project.image}
               alt={`Tampilan website ${project.title}`}
-              class="h-full w-full object-cover transition duration-500 group-hover:scale-[1.02]"
+              class="h-full w-full object-cover transition-all duration-500 [transition-timing-function:cubic-bezier(0.34,1.56,0.64,1)] group-hover:scale-[1.05]"
               loading="lazy"
               decoding="async"
             />
           </span>
           <span class="flex flex-1 items-baseline justify-between gap-3 pt-3">
-            <span class="text-sm leading-snug text-foreground">{project.title}</span>
-            <span class="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground">
+            <span class="text-sm leading-snug text-foreground ">{project.title}</span>
+            <span class="flex shrink-0 items-center gap-1.5 text-xs text-muted-foreground ">
               <span>PageSpeed</span>
-              <span class="text-green-600">{project.pagespeed || "-"}</span>
+              <span class="text-green-600 ">{project.pagespeed || "-"}</span>
             </span>
           </span>
         </button>
@@ -90,16 +89,21 @@ const visibleProjects = limit ? projects.slice(0, limit) : projects;
       tabindex="-1"
     ></button>
     <aside
-      class="project-panel absolute inset-y-0 right-0 flex w-full max-w-xl flex-col overflow-y-auto bg-background shadow-xl"
+      class="project-panel absolute inset-y-0 right-0 w-full max-w-xl text-primary-foreground"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-detail-title"
       tabindex="-1"
       data-project-panel
     >
+      <!-- Latar cair: sisi kanan selalu di x = lebar panel -->
+      <svg aria-hidden="true" class="pointer-events-none absolute inset-0 h-full w-full overflow-visible drop-shadow-xl">
+        <path class="fill-primary" data-project-liquid></path>
+      </svg>
+      <div class="project-scroll absolute inset-0 overflow-y-auto overscroll-contain" data-project-scroll>
       <button
         type="button"
-        class="absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center text-foreground/75 transition hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+        class="project-close absolute right-4 top-4 z-10 inline-flex h-10 w-10 items-center justify-center text-primary-foreground/75 transition hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
         data-project-close
         aria-label="Tutup detail project"
       >
@@ -107,8 +111,9 @@ const visibleProjects = limit ? projects.slice(0, limit) : projects;
           <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
         </svg>
       </button>
-      <div class="project-detail-content flex-1 px-5 pb-8 pt-16 sm:px-8 sm:pb-10 sm:pt-16" data-project-content>
-        <p class="text-muted-foreground">Pilih project untuk melihat detailnya.</p>
+      <div class="project-detail-content px-5 pb-8 pt-16 sm:px-8 sm:pb-10 sm:pt-16" data-project-content>
+        <p class="text-primary-foreground/75">Pilih project untuk melihat detailnya.</p>
+      </div>
       </div>
     </aside>
   </div>
@@ -120,26 +125,26 @@ const visibleProjects = limit ? projects.slice(0, limit) : projects;
         alt={`Tampilan website ${project.title}`}
         class="mb-6 aspect-[16/10] w-full rounded-lg object-cover"
       />
-      <p class="mb-2 text-xs text-muted-foreground">{project.category} · {project.year}</p>
-      <h2 id="project-detail-title" class="mb-4 text-xl font-medium leading-snug text-foreground">
+      <p class="mb-2 text-xs text-primary-foreground/75">{project.category} · {project.year}</p>
+      <h2 id="project-detail-title" class="mb-4 text-xl font-medium leading-snug text-primary-foreground">
         {project.title}
       </h2>
-      <div class="project-description space-y-3 text-sm leading-relaxed text-muted-foreground" set:html={project.desc} />
+      <div class="project-description space-y-3 text-sm leading-relaxed text-primary-foreground/85" set:html={project.desc} />
       <div class="mt-6">
-        <h3 class="mb-2 text-xs font-medium text-muted-foreground">Teknologi</h3>
-        <ul class="flex flex-wrap gap-x-2 gap-y-1 text-xs text-foreground/80">
+        <h3 class="mb-2 text-xs font-medium text-primary-foreground/75">Teknologi</h3>
+        <ul class="flex flex-wrap gap-x-2 gap-y-1 text-xs text-primary-foreground">
           {project.tech.map((technology) => <li>{technology}</li>)}
         </ul>
       </div>
-      <div class="mt-6 flex items-center justify-between gap-4 border-t border-border/60 pt-4">
-        <p class="text-xs text-muted-foreground">
-          PageSpeed <span class="ml-1 font-medium text-green-600">{project.pagespeed || "-"}</span>
+      <div class="mt-6 flex items-center justify-between gap-4 border-t border-primary-foreground/25 pt-4">
+        <p class="text-xs text-primary-foreground/75">
+          PageSpeed <span class="ml-1 font-medium text-primary-foreground">{project.pagespeed || "-"}</span>
         </p>
         <a
           href={project.href}
           target="_blank"
           rel="noopener noreferrer"
-          class="text-xs text-foreground underline decoration-border underline-offset-4 transition hover:text-primary"
+          class="text-xs text-primary-foreground underline decoration-primary-foreground/40 underline-offset-4 transition hover:decoration-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
         >
           Kunjungi website
         </a>
@@ -152,30 +157,111 @@ const visibleProjects = limit ? projects.slice(0, limit) : projects;
   const drawer = document.querySelector<HTMLElement>("[data-project-drawer]");
   const panel = document.querySelector<HTMLElement>("[data-project-panel]");
   const content = document.querySelector<HTMLElement>("[data-project-content]");
+  const scroller = document.querySelector<HTMLElement>("[data-project-scroll]");
+  const liquid = document.querySelector<SVGPathElement>("[data-project-liquid]");
 
-  if (!drawer || !panel || !content) {
+  if (!drawer || !panel || !content || !scroller || !liquid) {
     throw new Error("Project drawer markup is incomplete.");
   }
 
+  // Atur rasa kenyalnya di sini:
+  // stiffness besar = lebih cepat, damping kecil = lebih banyak memantul
+  const SPRING = {
+    openMiddle: { stiffness: 190, damping: 14 },
+    openCorner: { stiffness: 120, damping: 13 },
+    closeMiddle: { stiffness: 170, damping: 26 },
+    closeCorner: { stiffness: 260, damping: 32 },
+  };
+
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const middle = { value: 0, velocity: 0 };
+  const corner = { value: 0, velocity: 0 };
+
   let activeTrigger: HTMLButtonElement | null = null;
   let previousBodyOverflow = "";
-  let closeTimer: number | undefined;
+  let frame = 0;
+  let target = 0;
 
-  function closeDrawer() {
-    if (drawer.classList.contains("hidden") || drawer.classList.contains("is-closing")) return;
+  const step = (
+    point: typeof middle,
+    spring: { stiffness: number; damping: number },
+    dt: number,
+  ) => {
+    const force = spring.stiffness * (target - point.value) - spring.damping * point.velocity;
+    point.velocity += force * dt;
+    point.value += point.velocity * dt;
+  };
+
+  const draw = () => {
+    const width = panel.clientWidth;
+    const height = panel.clientHeight;
+    const cornerX = width * (1 - Math.max(corner.value, 0));
+    const middleX = width * (1 - Math.max(middle.value, 0));
+    const controlX = 2 * middleX - cornerX;
+
+    liquid.setAttribute(
+      "d",
+      `M ${width} 0 L ${cornerX} 0 Q ${controlX} ${height / 2} ${cornerX} ${height} L ${width} ${height} Z`,
+    );
+
+    // Konten diam di tempat, muncul setelah cairan hampir menutupinya
+    const covered = Math.min(middle.value, corner.value);
+    const opacity = String(Math.min(Math.max((covered - 0.7) / 0.3, 0), 1));
+    panel.style.setProperty("--content-opacity", opacity);
+  };
+
+  const finishClose = () => {
+    drawer.classList.add("hidden");
+    document.body.style.overflow = previousBodyOverflow;
+    activeTrigger?.focus();
+    activeTrigger = null;
+  };
+
+  const animate = (nextTarget: number) => {
+    target = nextTarget;
+    cancelAnimationFrame(frame);
+    let previousTime = performance.now();
+
+    const tick = (time: number) => {
+      let elapsed = Math.min(Math.max((time - previousTime) / 1000, 0), 0.05);
+      previousTime = time;
+
+      // Sub-langkah kecil agar pegas tetap stabil di perangkat lambat
+      while (elapsed > 0) {
+        const dt = Math.min(elapsed, 1 / 240);
+        step(middle, target ? SPRING.openMiddle : SPRING.closeMiddle, dt);
+        step(corner, target ? SPRING.openCorner : SPRING.closeCorner, dt);
+        elapsed -= dt;
+      }
+
+      const settled =
+        reducedMotion.matches ||
+        [middle, corner].every(
+          (point) => Math.abs(target - point.value) < 0.002 && Math.abs(point.velocity) < 0.02,
+        );
+
+      if (settled) {
+        middle.value = corner.value = target;
+        middle.velocity = corner.velocity = 0;
+      }
+
+      draw();
+
+      if (!settled) frame = requestAnimationFrame(tick);
+      else if (target === 0) finishClose();
+    };
+
+    frame = requestAnimationFrame(tick);
+  };
+
+  const closeDrawer = () => {
+    if (drawer.classList.contains("hidden") || !drawer.classList.contains("is-open")) return;
 
     drawer.classList.remove("is-open");
-    drawer.classList.add("is-closing");
     drawer.setAttribute("aria-hidden", "true");
     activeTrigger?.setAttribute("aria-expanded", "false");
-    closeTimer = window.setTimeout(() => {
-      drawer.classList.add("hidden");
-      drawer.classList.remove("is-closing");
-      document.body.style.overflow = previousBodyOverflow;
-      activeTrigger?.focus();
-      activeTrigger = null;
-    }, 280);
-  }
+    animate(0);
+  };
 
   document.querySelectorAll<HTMLButtonElement>("[data-project-trigger]").forEach((trigger) => {
     trigger.addEventListener("click", () => {
@@ -187,25 +273,33 @@ const visibleProjects = limit ? projects.slice(0, limit) : projects;
         throw new Error(`Missing detail template for project "${projectId}".`);
       }
 
-      window.clearTimeout(closeTimer);
       activeTrigger?.setAttribute("aria-expanded", "false");
       activeTrigger = trigger;
       trigger.setAttribute("aria-expanded", "true");
       content.replaceChildren(template.content.cloneNode(true));
-      const wasHidden = drawer.classList.contains("hidden");
-      drawer.classList.remove("hidden", "is-closing");
-      drawer.setAttribute("aria-hidden", "false");
-      if (wasHidden) {
+
+      if (drawer.classList.contains("hidden")) {
         previousBodyOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
       }
-      requestAnimationFrame(() => drawer.classList.add("is-open"));
-      panel.querySelector<HTMLButtonElement>("[data-project-close]")?.focus();
+
+      drawer.classList.remove("hidden");
+      drawer.setAttribute("aria-hidden", "false");
+      scroller.scrollTop = 0;
+      draw();
+      void drawer.offsetWidth; // agar fade latar gelap ikut bertransisi
+      drawer.classList.add("is-open");
+      animate(1);
+      panel.querySelector<HTMLButtonElement>("[data-project-close]")?.focus({ preventScroll: true });
     });
   });
 
   drawer.querySelectorAll<HTMLButtonElement>("[data-project-close]").forEach((button) => {
     button.addEventListener("click", closeDrawer);
+  });
+
+  window.addEventListener("resize", () => {
+    if (!drawer.classList.contains("hidden")) draw();
   });
 
   drawer.addEventListener("keydown", (event) => {
@@ -237,38 +331,21 @@ const visibleProjects = limit ? projects.slice(0, limit) : projects;
   }
 
   .project-drawer {
-    visibility: hidden;
-  }
-
-  .project-drawer.is-open,
-  .project-drawer.is-closing {
-    visibility: visible;
+    overflow: hidden;
   }
 
   .project-backdrop {
     opacity: 0;
-    transition: opacity 240ms ease;
+    transition: opacity 350ms ease;
   }
 
   .project-drawer.is-open .project-backdrop {
     opacity: 1;
   }
 
-  .project-panel {
-    transform: translateX(100%);
-    transition: transform 280ms ease;
-  }
-
-  .project-drawer.is-open .project-panel {
-    transform: translateX(0);
-  }
-
-  .project-drawer.is-closing .project-backdrop {
-    opacity: 0;
-  }
-
-  .project-drawer.is-closing .project-panel {
-    transform: translateX(100%);
+  .project-scroll,
+  .project-close {
+    opacity: var(--content-opacity, 0);
   }
 
   .project-description :global(p + p) {
@@ -282,8 +359,7 @@ const visibleProjects = limit ? projects.slice(0, limit) : projects;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .project-backdrop,
-    .project-panel {
+    .project-backdrop {
       transition-duration: 0.01ms;
     }
   }
