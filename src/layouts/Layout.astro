@@ -1,4 +1,4 @@
----
+﻿---
 import Navbar from "@/components/blocks/Navbar.astro";
 import Footer from "@/components/blocks/Footer.astro";
 import "../styles/starwind.css";
@@ -10,6 +10,7 @@ interface Props {
 	type?: "website" | "article";
 	publishedTime?: string;
 	modifiedTime?: string;
+	noindex?: boolean;
 }
 
 const {
@@ -19,28 +20,63 @@ const {
 	type = "website",
 	publishedTime,
 	modifiedTime,
+	noindex = false,
 } = Astro.props;
 
-const canonicalURL = Astro.site
-	? new URL(Astro.url.pathname, Astro.site)
-	: undefined;
+const site = Astro.site ?? new URL("https://omyweb.vercel.app");
+const canonicalURL = new URL(Astro.url.pathname, site);
+const imageURL = new URL(image, site);
+const siteName = "Omyweb";
+
+const websiteSchema = {
+	"@context": "https://schema.org",
+	"@type": "WebSite",
+	name: siteName,
+	url: site.href,
+	inLanguage: "id-ID",
+};
+
+const businessSchema = {
+	"@context": "https://schema.org",
+	"@type": "ProfessionalService",
+	name: siteName,
+	url: site.href,
+	image: imageURL.href,
+	description,
+	areaServed: ["Bogor", "Depok", "Jakarta", "Tangerang", "Bekasi", "Jabodetabek"],
+	availableLanguage: ["id", "en"],
+	email: "tentangsaya78@gmail.com",
+	telephone: "+62-896-3619-2223",
+	sameAs: ["https://wa.me/6289636192223"],
+};
 ---
 
 <!doctype html>
 <html lang="id">
 	<head>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 		<link rel="icon" href="/favicon.ico" />
 		<meta name="generator" content={Astro.generator} />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link rel="dns-prefetch" href="https://www.googletagmanager.com" />
 		{Astro.site && <link rel="sitemap" href="/sitemap-index.xml" />}
 		<title>{title}</title>
 		<meta name="description" content={description} />
+		<meta name="robots" content={noindex ? "noindex,nofollow" : "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1"} />
+		<meta name="author" content="Omyweb" />
+		<meta name="theme-color" content="#1919DC" />
+		<meta name="format-detection" content="telephone=no" />
+		<meta property="og:locale" content="id_ID" />
 		<meta property="og:type" content={type} />
-		<meta property="og:site_name" content="Omyweb" />
+		<meta property="og:site_name" content={siteName} />
 		<meta property="og:title" content={title} />
 		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalURL.href} />
+		<meta property="og:image" content={imageURL.href} />
+		<meta property="og:image:alt" content={title} />
 		{type === "article" && publishedTime && (
 			<meta property="article:published_time" content={publishedTime} />
 		)}
@@ -50,20 +86,11 @@ const canonicalURL = Astro.site
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
-		{canonicalURL && <link rel="canonical" href={canonicalURL.href} />}
-		{Astro.site && (
-			<>
-				<meta property="og:url" content={canonicalURL?.href} />
-				<meta
-					property="og:image"
-					content={new URL(image, Astro.site).href}
-				/>
-				<meta
-					name="twitter:image"
-					content={new URL(image, Astro.site).href}
-				/>
-			</>
-		)}
+		<meta name="twitter:image" content={imageURL.href} />
+		<meta name="twitter:image:alt" content={title} />
+		<link rel="canonical" href={canonicalURL.href} />
+		<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
+		<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
 
 		<script
 			async
