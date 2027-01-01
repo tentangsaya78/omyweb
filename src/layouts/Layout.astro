@@ -14,8 +14,8 @@ interface Props {
 }
 
 const {
-	title = "Omyweb | Jasa Pembuatan Website Profesional di Bogor",
-	description = "Layanan desain dan pengembangan website profesional yang modern,  Melayani perusahaan atau bisnis di Depok, Jakarta, Bogor, Tangerang, dan Bekasi.",
+	title = "Omyweb | Jasa Pembuatan Website Profesional di Jabodetabek",
+	description = "Omyweb membantu bisnis membangun website profesional, cepat, dan aman. Melayani company profile, landing page, website custom, web app, optimasi, dan maintenance untuk Jabodetabek.",
 	image = "/logo.png",
 	type = "website",
 	publishedTime,
@@ -23,30 +23,58 @@ const {
 	noindex = false,
 } = Astro.props;
 
-const site = Astro.site ?? new URL("https://omyweb.vercel.app");
+const site = Astro.site ?? new URL("https://www.omyweb.my.id");
 const canonicalURL = new URL(Astro.url.pathname, site);
 const imageURL = new URL(image, site);
 const siteName = "Omyweb";
+const siteUrl = site.href;
+const organizationId = new URL("#organization", site).href;
+const websiteId = new URL("#website", site).href;
+const personId = new URL("#wahyudi", site).href;
 
 const websiteSchema = {
 	"@context": "https://schema.org",
 	"@type": "WebSite",
+	"@id": websiteId,
 	name: siteName,
-	url: site.href,
+	url: siteUrl,
 	inLanguage: "id-ID",
+	publisher: { "@id": organizationId },
+};
+
+const personSchema = {
+	"@context": "https://schema.org",
+	"@type": "Person",
+	"@id": personId,
+	name: "Wahyudi",
+	jobTitle: "Web Designer & Developer",
+	url: new URL("/about/", site).href,
+	worksFor: { "@id": organizationId },
 };
 
 const businessSchema = {
 	"@context": "https://schema.org",
 	"@type": "ProfessionalService",
+	"@id": organizationId,
 	name: siteName,
-	url: site.href,
-	image: imageURL.href,
-	description,
-	areaServed: ["Bogor", "Depok", "Jakarta", "Tangerang", "Bekasi", "Jabodetabek"],
+	url: siteUrl,
+	image: new URL("/logo.png", site).href,
+	logo: new URL("/logo.png", site).href,
+	description: "Jasa web design dan web development profesional untuk website bisnis, company profile, landing page, toko online, web app, optimasi performa, keamanan, dan maintenance.",
+	areaServed: ["Bogor", "Depok", "Jakarta", "Tangerang", "Tangerang Selatan", "Bekasi", "Jabodetabek"],
 	availableLanguage: ["id", "en"],
 	email: "tentangsaya78@gmail.com",
 	telephone: "+62-896-3619-2223",
+	contactPoint: [
+		{
+			"@type": "ContactPoint",
+			contactType: "sales",
+			email: "tentangsaya78@gmail.com",
+			telephone: "+62-896-3619-2223",
+			availableLanguage: ["id", "en"],
+		},
+	],
+	founder: { "@id": personId },
 	sameAs: ["https://wa.me/6289636192223"],
 };
 ---
@@ -91,6 +119,7 @@ const businessSchema = {
 		<link rel="canonical" href={canonicalURL.href} />
 		<script type="application/ld+json" set:html={JSON.stringify(websiteSchema)} />
 		<script type="application/ld+json" set:html={JSON.stringify(businessSchema)} />
+		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 
 		<script
 			async

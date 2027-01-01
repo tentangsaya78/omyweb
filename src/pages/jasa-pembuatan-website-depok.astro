@@ -1,0 +1,99 @@
+﻿---
+import Layout from "@/layouts/Layout.astro";
+import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
+import FAQ from "@/components/blocks/FAQ.astro";
+
+const title = "Jasa Pembuatan Website di Depok | Omyweb";
+const description =
+  "Jasa pembuatan website di Depok untuk UMKM, perusahaan, dan profesional. Omyweb membantu membuat website company profile, landing page, dan website custom yang profesional, cepat, dan mudah digunakan.";
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Jasa Pembuatan Website di Depok",
+  serviceType: "Web Design and Development",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "Omyweb",
+    url: "https://www.omyweb.my.id/",
+  },
+  areaServed: ["Depok", "Bogor", "Jakarta", "Tangerang", "Tangerang Selatan", "Bekasi", "Jabodetabek"],
+  url: "https://www.omyweb.my.id/jasa-pembuatan-website-depok/",
+  description,
+};
+---
+
+<Layout title={title} description={description}>
+  <main class="px-4 pb-14 pt-32 sm:px-6 md:pb-20 md:pt-40">
+    <div class="mx-auto max-w-3xl">
+      <Breadcrumb items={[{ label: "Jasa Pembuatan Website", href: "/jasa-pembuatan-website/" }, { label: "Depok", href: "/jasa-pembuatan-website-depok/" }]} />
+    </div>
+
+    <article class="mx-auto max-w-3xl">
+      <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-primary">Layanan Lokal</p>
+      <h1 class="text-balance text-foreground">Jasa Pembuatan Website di Depok</h1>
+      <p class="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Butuh website profesional untuk bisnis di Depok? Omyweb membantu UMKM, perusahaan, dan profesional membangun website yang rapi, cepat, dan mudah dipahami calon pelanggan. Mulai dari company profile, landing page, hingga website custom, kami fokus pada struktur konten yang jelas dan tampilan yang mendukung kepercayaan.
+      </p>
+      <p class="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Walaupun berbasis di Bogor, Omyweb melayani klien Depok melalui proses konsultasi dan pengerjaan online yang terstruktur, sehingga kebutuhan website tetap bisa dibahas dengan detail dan efisien.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contact/" class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90">Konsultasi Website</a>
+        <a href="/project/" class="inline-flex items-center rounded-full border border-primary px-6 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white">Lihat Portofolio</a>
+      </div>
+
+      <section class="mt-14 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Solusi website untuk kebutuhan bisnis di Depok</h2>
+        <ul class="space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <li><strong class="text-foreground">Company profile</strong> untuk menampilkan identitas bisnis, layanan, dan portofolio secara profesional.</li>
+          <li><strong class="text-foreground">Landing page</strong> untuk promosi layanan atau campaign yang membutuhkan fokus konversi.</li>
+          <li><strong class="text-foreground">Website custom</strong> untuk kebutuhan yang memerlukan struktur halaman atau fitur khusus.</li>
+          <li><strong class="text-foreground">Toko online</strong> untuk menampilkan produk dan mempermudah proses penjualan digital.</li>
+          <li><strong class="text-foreground">Optimasi & perbaikan website</strong> untuk meningkatkan tampilan, performa, dan kejelasan konten website yang sudah ada.</li>
+        </ul>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Website yang mendukung kepercayaan calon pelanggan</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Untuk banyak bisnis di Depok, website sering menjadi titik pertama saat calon pelanggan mengecek kredibilitas. Karena itu, kami merancang website bukan hanya dari sisi visual, tetapi juga dari alur informasi: apa yang ditawarkan, kenapa bisnis Anda bisa dipercaya, dan bagaimana cara menghubungi Anda.
+        </p>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Dengan struktur yang rapi dan konten yang relevan, website bisa membantu bisnis tampil lebih profesional saat bersaing di area Depok dan sekitarnya.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Proses pengerjaan yang jelas</h2>
+        <ol class="space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base list-decimal pl-5">
+          <li><strong class="text-foreground">Konsultasi kebutuhan.</strong> Memahami tujuan website, target audiens, dan prioritas konten.</li>
+          <li><strong class="text-foreground">Perencanaan struktur.</strong> Menentukan halaman, alur informasi, dan arah desain.</li>
+          <li><strong class="text-foreground">Desain & development.</strong> Membangun website responsif dengan performa dan SEO on-page yang diperhatikan.</li>
+          <li><strong class="text-foreground">Review sebelum launch.</strong> Memastikan konten, tampilan, dan fungsi utama siap digunakan.</li>
+        </ol>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Area layanan</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Omyweb melayani bisnis di Depok serta area Jabodetabek lainnya seperti Bogor, Jakarta, Tangerang, Tangerang Selatan, dan Bekasi. Jika Anda sedang mencari <a href="/jasa-pembuatan-website/" class="text-primary underline decoration-primary/30 underline-offset-4">jasa pembuatan website</a> untuk bisnis di Depok, kami siap membantu merancang solusi yang sesuai kebutuhan.
+        </p>
+      </section>
+
+      <section class="mt-12 rounded-2xl border border-border/70 bg-white/70 p-6 sm:p-8">
+        <h2 class="text-2xl font-semibold text-foreground">Diskusikan kebutuhan website Anda di Depok</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Ceritakan jenis bisnis dan tujuan website yang ingin dibuat. Kami akan bantu menyusun rekomendasi halaman, fitur, dan pendekatan yang paling masuk akal.
+        </p>
+        <div class="mt-5">
+          <a href="/contact/" class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90">Hubungi Omyweb</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <FAQ />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+</Layout>

@@ -1,25 +1,50 @@
 ﻿---
 import Layout from "@/layouts/Layout.astro";
 import FAQ from "@/components/blocks/FAQ.astro";
+import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
 
 const title = "Jasa Pembuatan Website Profesional untuk Bisnis | Omyweb";
 const description =
-  "Omyweb membantu bisnis membuat website profesional yang cepat, rapi, dan mudah ditemukan di Google. Melayani landing page, company profile, dan website kustom untuk Jabodetabek.";
+  "Jasa pembuatan website profesional untuk company profile, landing page, toko online, dan website custom. Omyweb membantu bisnis di Jabodetabek tampil kredibel dengan website cepat, rapi, dan mudah digunakan.";
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Jasa Pembuatan Website Profesional",
+  serviceType: "Web Design and Development",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "Omyweb",
+    url: "https://www.omyweb.my.id/",
+  },
+  areaServed: ["Bogor", "Depok", "Jakarta", "Tangerang", "Tangerang Selatan", "Bekasi", "Jabodetabek"],
+  url: "https://www.omyweb.my.id/jasa-pembuatan-website/",
+  description,
+  offers: {
+    "@type": "Offer",
+    availability: "https://schema.org/InStock",
+    priceCurrency: "IDR",
+  },
+};
 ---
 
 <Layout title={title} description={description}>
   <main class="px-4 pb-14 pt-32 sm:px-6 md:pb-20 md:pt-40">
+    <div class="mx-auto max-w-3xl">
+      <Breadcrumb items={[{ label: "Jasa Pembuatan Website", href: "/jasa-pembuatan-website/" }]} />
+    </div>
     <article class="mx-auto max-w-3xl">
       <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-primary">
-        Jasa Website
+        Layanan Omyweb
       </p>
       <h1 class="text-balance text-foreground">
         Jasa Pembuatan Website Profesional untuk Bisnis
       </h1>
       <p class="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
-        Omyweb membantu bisnis membangun website yang tidak hanya rapi secara tampilan, tetapi juga jelas
-        secara struktur, cepat diakses, dan nyaman digunakan. Website dirancang untuk menjelaskan layanan,
-        membangun kepercayaan, dan memudahkan calon pelanggan menghubungi Anda.
+        Omyweb membantu bisnis membangun website yang rapi secara tampilan, jelas secara struktur, cepat diakses, dan nyaman digunakan. Kami menangani pembuatan website company profile, landing page, toko online, hingga website custom sesuai kebutuhan bisnis Anda.
+      </p>
+      <p class="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Fokus kami bukan sekadar membuat website "jadi", tetapi membantu bisnis tampil lebih kredibel, menjelaskan layanan dengan lebih baik, dan memudahkan calon pelanggan menghubungi Anda.
       </p>
 
       <div class="mt-8 flex flex-wrap gap-3">
@@ -38,52 +63,54 @@ const description =
       </div>
 
       <section class="mt-14 space-y-4">
-        <h2 class="text-2xl font-semibold text-foreground">Website yang dibuat sesuai kebutuhan bisnis</h2>
-        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Setiap bisnis punya tujuan yang berbeda. Ada yang butuh landing page untuk promosi, company profile
-          untuk membangun kepercayaan, sampai website kustom dengan alur tertentu. Karena itu, proses pembuatan
-          website dimulai dari memahami kebutuhan bisnis, target audiens, dan informasi yang paling penting untuk
-          ditampilkan.
-        </p>
-        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Pendekatan ini membantu website terasa lebih relevan: bukan sekadar "ada", tapi benar-benar mendukung
-          cara bisnis Anda bekerja dan berkomunikasi dengan calon pelanggan.
-        </p>
-      </section>
-
-      <section class="mt-12 space-y-4">
-        <h2 class="text-2xl font-semibold text-foreground">Fokus pada performa, SEO, dan kemudahan penggunaan</h2>
-        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Website yang baik harus cepat dibuka, mudah dipahami, dan bisa ditemukan di mesin pencari. Saya
-          memperhatikan struktur halaman, hierarki konten, performa, dan dasar SEO on-page agar website punya
-          fondasi yang sehat untuk berkembang.
-        </p>
-        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Untuk kebutuhan tertentu, website juga bisa disiapkan agar mudah dikelola sendiri. Teknologi dipilih
-          sesuai tujuan project—bukan karena tren, tapi karena memang cocok untuk kebutuhan Anda.
-        </p>
-      </section>
-
-      <section class="mt-12 space-y-4">
-        <h2 class="text-2xl font-semibold text-foreground">Layanan yang bisa dibantu</h2>
+        <h2 class="text-2xl font-semibold text-foreground">Jenis website yang bisa kami kerjakan</h2>
         <ul class="space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-          <li><strong class="text-foreground">Landing page</strong> — halaman fokus untuk promosi layanan, produk, atau campaign.</li>
-          <li><strong class="text-foreground">Company profile</strong> — website profesional untuk memperkenalkan bisnis dan membangun kepercayaan.</li>
-          <li><strong class="text-foreground">Website kustom</strong> — solusi dengan struktur atau fitur yang disesuaikan kebutuhan.</li>
-          <li><strong class="text-foreground">Perbaikan & optimasi</strong> — peningkatan tampilan, performa, dan struktur konten website yang sudah ada.</li>
+          <li><strong class="text-foreground">Company profile</strong> - website profesional untuk memperkenalkan perusahaan, layanan, portofolio, dan membangun kepercayaan.</li>
+          <li><strong class="text-foreground">Landing page</strong> - halaman fokus untuk promosi layanan, campaign, atau penawaran bisnis.</li>
+          <li><strong class="text-foreground">Website custom</strong> - website dengan struktur dan fitur yang disesuaikan dengan alur bisnis.</li>
+          <li><strong class="text-foreground">Toko online</strong> - website untuk menampilkan produk dan mendukung proses penjualan secara digital.</li>
+          <li><strong class="text-foreground">Web application</strong> - sistem berbasis web untuk kebutuhan operasional atau layanan digital yang lebih spesifik.</li>
         </ul>
       </section>
 
       <section class="mt-12 space-y-4">
-        <h2 class="text-2xl font-semibold text-foreground">Melayani Bogor dan Jabodetabek</h2>
+        <h2 class="text-2xl font-semibold text-foreground">Pendekatan pembuatan website di Omyweb</h2>
         <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
-          Omyweb berbasis di Bogor dan melayani klien di Depok, Jakarta, Tangerang, Bekasi, serta area lainnya
-          melalui komunikasi online. Jika Anda butuh website profesional untuk mendukung bisnis, saya bisa bantu
-          merapikan pesan, tampilan, dan alur yang membuat pengunjung lebih yakin untuk menghubungi Anda.
+          Setiap bisnis punya kebutuhan yang berbeda. Karena itu, proses dimulai dari memahami tujuan website, target audiens, dan informasi penting yang perlu ditampilkan. Dari sana kami menyusun struktur halaman, desain, dan pengembangan agar website mudah dipahami dan enak digunakan.
         </p>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Kami juga memperhatikan performa, struktur konten, SEO on-page, dan keamanan dasar agar website punya fondasi yang baik untuk berkembang. Teknologi dipilih sesuai kebutuhan proyek—bisa menggunakan Astro, WordPress, atau stack lain yang lebih cocok.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Cocok untuk siapa layanan ini?</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Layanan ini cocok untuk UMKM, perusahaan, kontraktor, bisnis properti, institusi pendidikan, maupun tim yang membutuhkan website profesional atau sistem web untuk mendukung operasional dan pemasaran digital.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Area layanan</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Omyweb berbasis di Bogor dan melayani klien di Depok, Jakarta, Tangerang, Tangerang Selatan, Bekasi, serta area Jabodetabek lainnya melalui konsultasi dan kolaborasi online. Untuk kebutuhan lokal, Anda juga bisa melihat halaman <a href="/jasa-pembuatan-website-bogor/" class="text-primary underline decoration-primary/30 underline-offset-4">jasa pembuatan website di Bogor</a>, <a href="/jasa-pembuatan-website-depok/" class="text-primary underline decoration-primary/30 underline-offset-4">jasa pembuatan website di Depok</a>, dan <a href="/jasa-pembuatan-website-tangerang/" class="text-primary underline decoration-primary/30 underline-offset-4">jasa pembuatan website di Tangerang</a>.
+        </p>
+      </section>
+
+      <section class="mt-12 rounded-2xl border border-border/70 bg-white/70 p-6 sm:p-8">
+        <h2 class="text-2xl font-semibold text-foreground">Butuh website yang lebih profesional?</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Ceritakan kebutuhan bisnis Anda. Kami akan bantu merapikan arah website, fitur yang dibutuhkan, dan langkah pengerjaan yang paling masuk akal.
+        </p>
+        <div class="mt-5">
+          <a href="/contact/" class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90">
+            Mulai Diskusi
+          </a>
+        </div>
       </section>
     </article>
   </main>
 
   <FAQ />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
 </Layout>

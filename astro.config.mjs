@@ -4,20 +4,14 @@ import { defineConfig } from "astro/config";
 import sitemap from "@astrojs/sitemap";
 import vercel from "@astrojs/vercel";
 
-const vercelHost =
-  process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-const site =
-  process.env.SITE_URL ||
-  (process.env.VERCEL_ENV === "production" && vercelHost
-    ? `https://${vercelHost}`
-    : undefined);
+const site = (process.env.SITE_URL || "https://www.omyweb.my.id").replace(/\/$/, "");
 
 // https://astro.build/config
 export default defineConfig({
   site,
   output: "static",
   adapter: vercel(),
-  integrations: site ? [sitemap()] : [],
+  integrations: [sitemap()],
   build: {
     inlineStylesheets: "auto",
   },

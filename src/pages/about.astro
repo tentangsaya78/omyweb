@@ -1,4 +1,4 @@
----
+﻿---
 import Layout from "@/layouts/Layout.astro";
 import Button from "@/components/starwind/button/Button.astro";
 import CTA from "@/components/blocks/CTA.astro";
@@ -7,23 +7,27 @@ import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
 ---
 
 <Layout
-  title="Tentang Omyweb — Web Design & Development"
-  description="Kenali pendekatan Omyweb dalam merancang dan mengembangkan website yang jelas, responsif, dan sesuai kebutuhan bisnis."
+  title="Tentang Omyweb | Web Designer & Developer di Bogor"
+  description="Kenali Omyweb dan Wahyudi, web designer & developer yang membantu bisnis membangun website profesional, cepat, dan mudah dikelola untuk kebutuhan Jabodetabek."
 >
   <main class="px-4 pb-10 pt-32 sm:px-6 md:pt-40">
     <div class="mx-auto max-w-6xl">
       <Breadcrumb items={[{ label: "Tentang", href: "/about/" }]} />
     </div>
+
     <section class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-14 lg:gap-20">
       <div class="max-w-xl">
         <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-primary">
-          Tentang saya
+          Tentang Omyweb
         </p>
         <h1 class="about-title text-balance text-foreground">
-          Website yang baik dimulai dari memahami bisnis Anda.
+          Partner web design & development untuk bisnis yang ingin tampil profesional.
         </h1>
         <p class="mt-5 max-w-lg text-base leading-relaxed text-muted-foreground">
-          Saya membantu bisnis membangun kehadiran digital melalui website yang dirancang dengan tujuan—menjelaskan nilai bisnis, membangun kepercayaan, dan memudahkan pelanggan mengambil langkah berikutnya.
+          Omyweb dikelola oleh <strong class="font-medium text-foreground">Wahyudi</strong>, web designer &amp; developer yang membantu bisnis membangun website dengan struktur jelas, tampilan rapi, dan fondasi teknis yang siap berkembang.
+        </p>
+        <p class="mt-4 max-w-lg text-base leading-relaxed text-muted-foreground">
+          Berbasis di Bogor dan melayani klien di Depok, Jakarta, Tangerang, Tangerang Selatan, Bekasi, serta area lain melalui kolaborasi online.
         </p>
         <div class="mt-7 flex flex-wrap gap-3">
           <Button href="/contact/" variant="primary" size="md" class="rounded-full">
@@ -42,7 +46,7 @@ import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
         ></div>
         <img
           src="/images/ane.jpg"
-          alt="Foto profil web designer dan developer Omyweb"
+          alt="Wahyudi, web designer dan developer Omyweb"
           class="relative aspect-[4/3] w-full rounded-xl object-cover object-[58%_center]"
           fetchpriority="high"
         />
@@ -58,18 +62,18 @@ import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
       <div class="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
         <div>
           <p class="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-primary">
-            Cara saya bekerja
+            Pendekatan kerja
           </p>
           <h2 class="max-w-sm text-balance text-2xl font-semibold leading-tight text-foreground sm:text-3xl">
-            Bukan sekadar terlihat bagus. Harus bekerja untuk bisnis.
+            Website bukan sekadar tampil bagus. Ia harus membantu bisnis bekerja lebih baik.
           </h2>
         </div>
         <div class="space-y-4 text-sm leading-relaxed text-muted-foreground sm:text-base">
           <p>
-            Setiap bisnis punya cerita dan tantangan yang berbeda. Karena itu, saya tidak memulai dari tampilan yang sama untuk semua. Saya mulai dengan memahami tujuan website, siapa yang ingin dijangkau, dan informasi apa yang dibutuhkan calon pelanggan.
+            Setiap proyek dimulai dari memahami tujuan bisnis, audiens, dan informasi yang perlu dipahami pengunjung. Dari sana, struktur konten, desain, dan pengembangan disusun agar website mudah digunakan, cepat diakses, dan mendukung kepercayaan calon pelanggan.
           </p>
           <p>
-            Dari sana, struktur konten dan desain disusun agar mudah dipahami. Website kemudian dikembangkan supaya nyaman digunakan di berbagai perangkat, cepat diakses, dan memberi pengunjung arah yang jelas untuk menghubungi bisnis Anda.
+            Omyweb menangani kebutuhan seperti <a href="/jasa-pembuatan-website/" class="text-primary underline decoration-primary/30 underline-offset-4">jasa pembuatan website</a> company profile, landing page, toko online, hingga website custom. Teknologi dipilih sesuai kebutuhan proyek—bukan sekadar mengikuti tren—dengan perhatian pada performa, keamanan, dan kemudahan pengelolaan.
           </p>
         </div>
       </div>
@@ -79,25 +83,48 @@ import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
       <div class="grid gap-8 border-t border-border/70 pt-8 sm:grid-cols-3 sm:gap-6 md:pt-10">
         <article>
           <p class="mb-3 text-xs font-medium text-primary">01 / STRATEGI</p>
-          <h3 class="text-base font-semibold text-foreground">Mulai dari tujuan</h3>
+          <h3 class="text-base font-semibold text-foreground">Mulai dari tujuan bisnis</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Setiap keputusan desain berangkat dari kebutuhan pengguna dan hasil yang ingin dicapai bisnis.
+            Struktur halaman dan konten disusun berdasarkan kebutuhan pengguna, pesan bisnis, dan hasil yang ingin dicapai.
           </p>
         </article>
         <article>
-          <p class="mb-3 text-xs font-medium text-primary">02 / DESAIN</p>
-          <h3 class="text-base font-semibold text-foreground">Jelas dan nyaman digunakan</h3>
+          <p class="mb-3 text-xs font-medium text-primary">02 / DESAIN & UX</p>
+          <h3 class="text-base font-semibold text-foreground">Jelas, rapi, dan nyaman digunakan</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Informasi ditata dengan rapi agar pengunjung cepat memahami layanan dan tahu apa yang perlu dilakukan.
+            Tampilan dirancang agar informasi mudah dipahami, navigasi terasa natural, dan pengunjung tahu langkah berikutnya.
           </p>
         </article>
         <article>
-          <p class="mb-3 text-xs font-medium text-primary">03 / PENGEMBANGAN</p>
-          <h3 class="text-base font-semibold text-foreground">Dibangun untuk bertumbuh</h3>
+          <p class="mb-3 text-xs font-medium text-primary">03 / DEVELOPMENT</p>
+          <h3 class="text-base font-semibold text-foreground">Cepat, aman, dan siap bertumbuh</h3>
           <p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-            Teknologi dipilih sesuai kebutuhan agar website responsif, mudah dirawat, dan siap dikembangkan.
+            Website dibangun dengan fondasi teknis yang rapi, responsif di berbagai perangkat, serta mudah dikembangkan sesuai kebutuhan.
           </p>
         </article>
+      </div>
+    </section>
+
+    <section class="mx-auto mt-16 max-w-6xl border-t border-border/70 pt-10 md:mt-20">
+      <div class="grid gap-8 md:grid-cols-2 md:gap-14">
+        <div>
+          <p class="mb-3 text-xs font-medium uppercase tracking-[0.18em] text-primary">Yang bisa dibantu</p>
+          <h2 class="text-2xl font-semibold leading-tight text-foreground sm:text-3xl">Layanan website untuk kebutuhan bisnis</h2>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 text-sm leading-relaxed text-muted-foreground">
+          <ul class="space-y-2">
+            <li>Website company profile</li>
+            <li>Landing page promosi</li>
+            <li>Website custom</li>
+            <li>Toko online</li>
+          </ul>
+          <ul class="space-y-2">
+            <li>Web application</li>
+            <li>Optimasi performa</li>
+            <li>Perbaikan & keamanan website</li>
+            <li>Maintenance website</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>

@@ -1,0 +1,99 @@
+﻿---
+import Layout from "@/layouts/Layout.astro";
+import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
+import FAQ from "@/components/blocks/FAQ.astro";
+
+const title = "Jasa Pembuatan Website di Tangerang | Omyweb";
+const description =
+  "Jasa pembuatan website di Tangerang untuk UMKM, perusahaan, dan bisnis jasa. Omyweb membantu membuat company profile, landing page, dan website custom yang profesional dan mudah dikelola.";
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Jasa Pembuatan Website di Tangerang",
+  serviceType: "Web Design and Development",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "Omyweb",
+    url: "https://www.omyweb.my.id/",
+  },
+  areaServed: ["Tangerang", "Tangerang Selatan", "Jakarta", "Bogor", "Depok", "Bekasi", "Jabodetabek"],
+  url: "https://www.omyweb.my.id/jasa-pembuatan-website-tangerang/",
+  description,
+};
+---
+
+<Layout title={title} description={description}>
+  <main class="px-4 pb-14 pt-32 sm:px-6 md:pb-20 md:pt-40">
+    <div class="mx-auto max-w-3xl">
+      <Breadcrumb items={[{ label: "Jasa Pembuatan Website", href: "/jasa-pembuatan-website/" }, { label: "Tangerang", href: "/jasa-pembuatan-website-tangerang/" }]} />
+    </div>
+
+    <article class="mx-auto max-w-3xl">
+      <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-primary">Layanan Lokal</p>
+      <h1 class="text-balance text-foreground">Jasa Pembuatan Website di Tangerang</h1>
+      <p class="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Untuk bisnis di Tangerang, website yang profesional membantu calon pelanggan memahami layanan Anda dengan cepat dan lebih percaya untuk menghubungi. Omyweb membantu pembuatan website company profile, landing page, toko online, hingga website custom dengan struktur yang jelas dan tampilan yang rapi.
+      </p>
+      <p class="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Kami melayani klien Tangerang dan sekitarnya melalui proses konsultasi online yang terarah, dari perencanaan konten sampai website siap dipublikasikan.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contact/" class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90">Konsultasi Website</a>
+        <a href="/project/" class="inline-flex items-center rounded-full border border-primary px-6 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white">Lihat Portofolio</a>
+      </div>
+
+      <section class="mt-14 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Kebutuhan website yang sering dibutuhkan bisnis di Tangerang</h2>
+        <ul class="space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <li><strong class="text-foreground">Company profile perusahaan</strong> untuk menampilkan profil bisnis, layanan, legalitas, dan portofolio secara profesional.</li>
+          <li><strong class="text-foreground">Landing page promosi</strong> untuk campaign iklan, penawaran jasa, atau lead generation.</li>
+          <li><strong class="text-foreground">Website katalog/produk</strong> untuk membantu calon pelanggan melihat produk sebelum menghubungi tim sales.</li>
+          <li><strong class="text-foreground">Website custom</strong> untuk kebutuhan alur bisnis yang lebih spesifik.</li>
+          <li><strong class="text-foreground">Perbaikan website lama</strong> agar tampilan lebih modern, mobile-friendly, dan mudah dipahami.</li>
+        </ul>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Fokus kami saat membuat website</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Website bisnis perlu lebih dari sekadar tampilan. Kami menyusun struktur halaman agar pengunjung bisa memahami layanan, melihat bukti pekerjaan, lalu mengambil tindakan seperti menghubungi via WhatsApp atau mengisi form.
+        </p>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Selain desain, kami juga memperhatikan performa, responsivitas mobile, SEO on-page dasar, dan kemudahan pengelolaan konten sesuai kebutuhan proyek.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Proses kerja</h2>
+        <ol class="space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base list-decimal pl-5">
+          <li><strong class="text-foreground">Diskusi kebutuhan.</strong> Menentukan tujuan website dan audiens target.</li>
+          <li><strong class="text-foreground">Struktur konten.</strong> Menyusun halaman dan pesan utama agar mudah dipahami.</li>
+          <li><strong class="text-foreground">Desain & development.</strong> Membangun website sesuai kebutuhan bisnis.</li>
+          <li><strong class="text-foreground">Review & launch.</strong> Final check sebelum website dipublikasikan.</li>
+        </ol>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Layanan untuk Tangerang dan Jabodetabek</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Omyweb melayani klien di Tangerang, Tangerang Selatan, Jakarta, Bogor, Depok, dan Bekasi. Jika Anda membutuhkan <a href="/jasa-pembuatan-website/" class="text-primary underline decoration-primary/30 underline-offset-4">jasa pembuatan website</a> untuk bisnis di Tangerang, kami bisa mulai dengan konsultasi kebutuhan dan rekomendasi scope yang paling sesuai.
+        </p>
+      </section>
+
+      <section class="mt-12 rounded-2xl border border-border/70 bg-white/70 p-6 sm:p-8">
+        <h2 class="text-2xl font-semibold text-foreground">Siap membuat website untuk bisnis di Tangerang?</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Jelaskan kebutuhan bisnis Anda, dan kami bantu siapkan arah website yang profesional, jelas, dan siap digunakan.
+        </p>
+        <div class="mt-5">
+          <a href="/contact/" class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90">Hubungi Omyweb</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <FAQ />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+</Layout>

@@ -1,0 +1,122 @@
+﻿---
+import Layout from "@/layouts/Layout.astro";
+import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
+import CTA from "@/components/blocks/CTA.astro";
+
+const title = "Studi Kasus 7BATA Contractor | Omyweb";
+const description =
+  "Studi kasus redesain website 7BATA Contractor oleh Omyweb: merapikan konsep visual, meningkatkan kejelasan tampilan, dan membangun ulang website dengan Nuxt sesuai kebutuhan klien.";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Studi Kasus 7BATA Contractor: Redesain Website Sesuai Konsep Klien",
+  description,
+  author: {
+    "@type": "Person",
+    name: "Wahyudi",
+  },
+  publisher: {
+    "@type": "Organization",
+    name: "Omyweb",
+    url: "https://www.omyweb.my.id/",
+  },
+  mainEntityOfPage: "https://www.omyweb.my.id/project/7bata-contractor/",
+};
+---
+
+<Layout title={title} description={description} image="/porto/7bata.jpeg">
+  <main class="px-4 pb-14 pt-32 sm:px-6 md:pb-20 md:pt-40">
+    <div class="mx-auto max-w-4xl">
+      <Breadcrumb items={[{ label: "Project", href: "/project/" }, { label: "7BATA Contractor", href: "/project/7bata-contractor/" }]} />
+    </div>
+
+    <article class="mx-auto max-w-4xl">
+      <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-primary">Studi Kasus</p>
+      <h1 class="text-balance text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+        7BATA Contractor: Redesain Website Agar Lebih Sesuai Konsep Klien
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Studi kasus ini merangkum proses redesain website 7BATA Contractor. Fokus utamanya adalah membantu klien mendapatkan tampilan website yang lebih sesuai dengan arah visual yang diinginkan, tanpa mengabaikan struktur konten dan performa.
+      </p>
+
+      <div class="mt-8 overflow-hidden rounded-2xl border border-border/70 bg-white">
+        <img src="/porto/7bata.jpeg" alt="Tampilan website 7BATA Contractor hasil redesain oleh Omyweb" class="aspect-[16/9] w-full object-cover" loading="eager" fetchpriority="high" />
+      </div>
+
+      <div class="mt-8 grid gap-4 rounded-2xl border border-border/70 bg-white/70 p-5 sm:grid-cols-2 lg:grid-cols-4 sm:p-6">
+        <div>
+          <p class="text-xs uppercase tracking-[0.14em] text-muted-foreground">Klien</p>
+          <p class="mt-2 text-sm font-medium text-foreground">7BATA Contractor</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-[0.14em] text-muted-foreground">Kategori</p>
+          <p class="mt-2 text-sm font-medium text-foreground">Company Profile / Architecture</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-[0.14em] text-muted-foreground">Layanan Omyweb</p>
+          <p class="mt-2 text-sm font-medium text-foreground">Redesain & Pengembangan Website</p>
+        </div>
+        <div>
+          <p class="text-xs uppercase tracking-[0.14em] text-muted-foreground">Teknologi</p>
+          <p class="mt-2 text-sm font-medium text-foreground">Nuxt.js, Tailwind CSS</p>
+        </div>
+      </div>
+
+      <section class="mt-14 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Konteks Proyek</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          7BATA Contractor bergerak di bidang kontraktor dan arsitektur, sehingga website perlu mampu menampilkan citra profesional sekaligus mempresentasikan portofolio proyek dengan rapi. Pada proyek ini, klien membutuhkan arah desain yang lebih sesuai dengan konsep yang mereka inginkan.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Tantangan</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Tantangan utamanya adalah memperbaiki tampilan website yang sebelumnya belum sesuai dengan ekspektasi klien. Redesain tidak hanya soal mengganti visual, tetapi juga menerjemahkan ide klien menjadi konsep tampilan yang lebih jelas, konsisten, dan nyaman dilihat.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Pendekatan & Solusi</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Omyweb melakukan redesain dengan menyesuaikan arah visual berdasarkan masukan klien. Konsep yang diinginkan kemudian dituangkan ke dalam struktur layout, gaya visual, dan penyajian konten yang lebih selaras dengan karakter bisnis 7BATA Contractor.
+        </p>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Website dibangun menggunakan Nuxt.js untuk menghadirkan pengalaman browsing yang modern dan performa yang baik. Tailwind CSS digunakan untuk menjaga konsistensi styling, sementara detail interaksi ditata agar tampilan tetap halus tanpa mengganggu fokus pada konten utama.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Hasil</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Hasil akhir redesain memberikan tampilan website yang lebih sesuai dengan konsep yang diharapkan klien. Setelah proses redesain, klien menyatakan puas dengan arah visual dan hasil implementasi website.
+        </p>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Dari sisi teknis, website juga tetap dibangun dengan fondasi modern menggunakan Nuxt.js sehingga siap digunakan sebagai company profile yang profesional dan mudah dikembangkan.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Hal yang Bisa Dipelajari dari Proyek Ini</h2>
+        <ul class="space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <li>Desain website yang baik perlu selaras dengan ekspektasi klien, bukan hanya terlihat menarik.</li>
+          <li>Proses redesain bisa menjadi solusi ketika website lama belum merepresentasikan bisnis dengan tepat.</li>
+          <li>Kolaborasi yang jelas antara kebutuhan klien dan eksekusi teknis membantu hasil akhir lebih tepat sasaran.</li>
+        </ul>
+      </section>
+
+      <div class="mt-12 flex flex-wrap gap-3">
+        <a href="https://7bata.co.id/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-primary px-6 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white">
+          Kunjungi Website 7BATA
+        </a>
+        <a href="/jasa-pembuatan-website/" class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90">
+          Lihat Layanan Omyweb
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <CTA />
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+</Layout>

@@ -1,0 +1,102 @@
+﻿---
+import Layout from "@/layouts/Layout.astro";
+import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
+import FAQ from "@/components/blocks/FAQ.astro";
+
+const title = "Jasa Pembuatan Website di Bogor | Omyweb";
+const description =
+  "Jasa pembuatan website di Bogor untuk UMKM, perusahaan, dan profesional. Omyweb membantu membuat company profile, landing page, dan website custom yang cepat, rapi, dan mudah dikelola.";
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: "Jasa Pembuatan Website di Bogor",
+  serviceType: "Web Design and Development",
+  provider: {
+    "@type": "ProfessionalService",
+    name: "Omyweb",
+    url: "https://www.omyweb.my.id/",
+  },
+  areaServed: ["Bogor", "Depok", "Jakarta", "Tangerang", "Tangerang Selatan", "Bekasi", "Jabodetabek"],
+  url: "https://www.omyweb.my.id/jasa-pembuatan-website-bogor/",
+  description,
+};
+---
+
+<Layout title={title} description={description}>
+  <main class="px-4 pb-14 pt-32 sm:px-6 md:pb-20 md:pt-40">
+    <div class="mx-auto max-w-3xl">
+      <Breadcrumb items={[{ label: "Jasa Pembuatan Website", href: "/jasa-pembuatan-website/" }, { label: "Bogor", href: "/jasa-pembuatan-website-bogor/" }]} />
+    </div>
+
+    <article class="mx-auto max-w-3xl">
+      <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-primary">Layanan Lokal</p>
+      <h1 class="text-balance text-foreground">Jasa Pembuatan Website di Bogor</h1>
+      <p class="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Omyweb membantu bisnis di Bogor yang membutuhkan website profesional untuk membangun kepercayaan, menjelaskan layanan dengan jelas, dan memudahkan calon pelanggan menghubungi Anda. Kami berbasis di Bogor dan melayani pembuatan website untuk UMKM, perusahaan, kontraktor, institusi, maupun personal brand.
+      </p>
+      <p class="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+        Website dirancang dengan pendekatan yang rapi: struktur konten jelas, tampilan nyaman digunakan, performa baik, dan fondasi SEO on-page yang siap dikembangkan.
+      </p>
+
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/contact/" class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90">Konsultasi Website</a>
+        <a href="/project/" class="inline-flex items-center rounded-full border border-primary px-6 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white">Lihat Portofolio</a>
+      </div>
+
+      <section class="mt-14 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Layanan website untuk bisnis di Bogor</h2>
+        <ul class="space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <li><strong class="text-foreground">Company profile</strong> untuk memperkenalkan bisnis, layanan, dan portofolio secara profesional.</li>
+          <li><strong class="text-foreground">Landing page</strong> untuk kebutuhan promosi, kampanye, atau penawaran layanan tertentu.</li>
+          <li><strong class="text-foreground">Website custom</strong> dengan struktur dan fitur yang menyesuaikan kebutuhan operasional bisnis.</li>
+          <li><strong class="text-foreground">Toko online</strong> untuk menampilkan produk dan mendukung proses penjualan digital.</li>
+          <li><strong class="text-foreground">Perbaikan & optimasi</strong> untuk website yang sudah ada tapi perlu pembaruan tampilan, performa, atau struktur konten.</li>
+        </ul>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Kenapa bisnis di Bogor perlu website yang rapi</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Banyak calon pelanggan mencari informasi lewat Google sebelum menghubungi bisnis. Website yang jelas dan profesional membantu bisnis lebih mudah dipercaya, menjelaskan layanan dengan cepat, dan memberi jalur kontak yang sederhana.
+        </p>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Untuk bisnis di Bogor, website juga bisa menjadi aset jangka panjang: menampilkan profil usaha, portofolio proyek, katalog produk, atau halaman layanan yang bisa ditemukan melalui pencarian lokal.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Cara kerja Omyweb</h2>
+        <ol class="space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base list-decimal pl-5">
+          <li><strong class="text-foreground">Diskusi kebutuhan.</strong> Menentukan tujuan website, target audiens, dan konten utama.</li>
+          <li><strong class="text-foreground">Struktur & desain.</strong> Menyusun halaman agar pesan bisnis mudah dipahami.</li>
+          <li><strong class="text-foreground">Pengembangan.</strong> Membangun website yang responsif, cepat, dan mudah digunakan.</li>
+          <li><strong class="text-foreground">Review & publikasi.</strong> Mengecek tampilan, konten, dan fungsi sebelum website diluncurkan.</li>
+        </ol>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Melayani Bogor dan area sekitarnya</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Selain Bogor, Omyweb juga melayani klien di Depok, Jakarta, Tangerang, Tangerang Selatan, dan Bekasi. Proses konsultasi bisa dilakukan secara online, sehingga pengerjaan tetap fleksibel tanpa mengurangi kejelasan komunikasi.
+        </p>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Jika Anda membutuhkan <a href="/jasa-pembuatan-website/" class="text-primary underline decoration-primary/30 underline-offset-4">jasa pembuatan website</a> untuk bisnis di Bogor, kami bisa mulai dari diskusi kebutuhan dan rekomendasi struktur website yang paling sesuai.
+        </p>
+      </section>
+
+      <section class="mt-12 rounded-2xl border border-border/70 bg-white/70 p-6 sm:p-8">
+        <h2 class="text-2xl font-semibold text-foreground">Ingin mulai website untuk bisnis di Bogor?</h2>
+        <p class="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Sampaikan jenis bisnis, target pelanggan, dan kebutuhan utama website Anda. Omyweb akan bantu merancang solusi yang realistis dan sesuai tujuan.
+        </p>
+        <div class="mt-5">
+          <a href="/contact/" class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90">Hubungi Omyweb</a>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <FAQ />
+  <script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+</Layout>

@@ -1,0 +1,96 @@
+﻿---
+import Layout from "@/layouts/Layout.astro";
+import Breadcrumb from "@/components/blocks/Breadcrumb.astro";
+import CTA from "@/components/blocks/CTA.astro";
+
+const title = "Studi Kasus SSDC 2026 | Omyweb";
+const description =
+  "Studi kasus pengembangan website SSDC 2026 oleh Omyweb: dari landing page sederhana menjadi portal kompetisi desain arsitektur dengan pendaftaran dan submission karya.";
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  headline: "Studi Kasus SSDC 2026: Dari Landing Page Menjadi Portal Kompetisi",
+  description,
+  author: { "@type": "Person", name: "Wahyudi" },
+  publisher: { "@type": "Organization", name: "Omyweb", url: "https://www.omyweb.my.id/" },
+  mainEntityOfPage: "https://www.omyweb.my.id/project/ssdc-2026/",
+};
+---
+
+<Layout title={title} description={description} image="/porto/ssdc.jpeg">
+  <main class="px-4 pb-14 pt-32 sm:px-6 md:pb-20 md:pt-40">
+    <div class="mx-auto max-w-4xl">
+      <Breadcrumb items={[{ label: "Project", href: "/project/" }, { label: "SSDC 2026", href: "/project/ssdc-2026/" }]} />
+    </div>
+
+    <article class="mx-auto max-w-4xl">
+      <p class="mb-4 text-xs font-medium uppercase tracking-[0.18em] text-primary">Studi Kasus</p>
+      <h1 class="text-balance text-3xl font-semibold leading-tight text-foreground sm:text-4xl">
+        SSDC 2026: Mengubah Landing Page Sederhana Menjadi Portal Kompetisi
+      </h1>
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+        SSDC 2026 adalah website kompetisi desain arsitektur dengan SketchUp yang diselenggarakan oleh Trimble. Studi kasus ini merangkum bagaimana Omyweb membantu menyusun ulang kebutuhan website agar fungsinya sesuai dengan karakter acara.
+      </p>
+
+      <div class="mt-8 overflow-hidden rounded-2xl border border-border/70 bg-white">
+        <img src="/porto/ssdc.jpeg" alt="Tampilan website SSDC 2026 yang dikembangkan oleh Omyweb" class="aspect-[16/9] w-full object-cover" loading="eager" fetchpriority="high" />
+      </div>
+
+      <div class="mt-8 grid gap-4 rounded-2xl border border-border/70 bg-white/70 p-5 sm:grid-cols-2 lg:grid-cols-4 sm:p-6">
+        <div><p class="text-xs uppercase tracking-[0.14em] text-muted-foreground">Project</p><p class="mt-2 text-sm font-medium text-foreground">SSDC 2026</p></div>
+        <div><p class="text-xs uppercase tracking-[0.14em] text-muted-foreground">Kategori</p><p class="mt-2 text-sm font-medium text-foreground">Event & Competition Platform</p></div>
+        <div><p class="text-xs uppercase tracking-[0.14em] text-muted-foreground">Layanan Omyweb</p><p class="mt-2 text-sm font-medium text-foreground">Perencanaan Ulang & Pengembangan Website</p></div>
+        <div><p class="text-xs uppercase tracking-[0.14em] text-muted-foreground">Teknologi</p><p class="mt-2 text-sm font-medium text-foreground">WordPress, Tailwind CSS, Alpine.js</p></div>
+      </div>
+
+      <section class="mt-14 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Konteks Proyek</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          SSDC 2026 membutuhkan website yang tidak hanya menampilkan informasi kompetisi, tetapi juga mendukung kebutuhan peserta. Karena ini adalah ajang kompetisi desain arsitektur, website perlu berfungsi sebagai pusat informasi sekaligus portal kegiatan.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Tantangan</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Kondisi awal website masih sangat sederhana: berupa landing page dengan form kontak. Setelah mempelajari kebutuhan acara dan karakter penggunanya, pendekatan tersebut dinilai belum cukup karena website juga perlu menampung peserta yang mendaftar dan mengirim karya.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Pendekatan & Solusi</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Omyweb membantu merapikan arah website dari sekadar landing page menjadi portal kompetisi. Struktur konten dan alur halaman disesuaikan agar peserta dapat memahami informasi acara, mendaftar, dan mengirimkan karya melalui website.
+        </p>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Website dikembangkan menggunakan WordPress dengan custom theme, dipadukan dengan Tailwind CSS untuk tampilan yang rapi dan konsisten, serta Alpine.js untuk interaksi antarmuka yang ringan.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Hasil</h2>
+        <p class="text-sm leading-relaxed text-muted-foreground sm:text-base">
+          Website SSDC 2026 memiliki fungsi yang lebih sesuai dengan kebutuhan event: bukan hanya sebagai halaman promosi, tetapi sebagai portal yang mendukung proses partisipasi peserta. Pendekatan ini membuat struktur website lebih relevan dengan tujuan kompetisi.
+        </p>
+      </section>
+
+      <section class="mt-12 space-y-4">
+        <h2 class="text-2xl font-semibold text-foreground">Hal yang Bisa Dipelajari dari Proyek Ini</h2>
+        <ul class="space-y-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
+          <li>Website event perlu dirancang berdasarkan alur partisipasi pengguna, bukan hanya tampilan awal.</li>
+          <li>Landing page bisa menjadi titik awal, tetapi kebutuhan nyata sering menuntut struktur yang lebih lengkap.</li>
+          <li>Memahami konteks acara membantu menentukan apakah website cukup sebagai brosur digital atau harus menjadi portal.</li>
+        </ul>
+      </section>
+
+      <div class="mt-12 flex flex-wrap gap-3">
+        <a href="https://ssdc2026.com/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-primary px-6 py-3 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white">Kunjungi Website SSDC 2026</a>
+        <a href="/jasa-pembuatan-website/" class="inline-flex items-center rounded-full bg-primary px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90">Lihat Layanan Omyweb</a>
+      </div>
+    </article>
+  </main>
+
+  <CTA />
+  <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+</Layout>

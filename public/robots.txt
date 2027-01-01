@@ -42,4 +42,4 @@ Allow: /
 User-agent: Perplexity-User
 Allow: /
 
-Sitemap: https://omyweb.vercel.app/sitemap-index.xml
+Sitemap: https://www.omyweb.my.id/sitemap-index.xml

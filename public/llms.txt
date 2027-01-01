@@ -1,21 +1,29 @@
-# Nama Bisnis
+# Omyweb
 
-> Jasa Web Design dan Web Development Profesional.
+> Jasa web design dan web development profesional untuk bisnis di Jabodetabek.
 
 ## About
-ayanan desain dan pengembangan website profesional yang modern, responsif, dan dirancang sesuai kebutuhan bisnis.
+Omyweb membantu UMKM, perusahaan, dan institusi membangun website profesional yang rapi, cepat, aman, dan mudah digunakan. Layanan mencakup desain dan pengembangan website custom, company profile, landing page, toko online, web application, optimasi performa, keamanan, serta maintenance. Berbasis di Bogor dan melayani klien di Depok, Jakarta, Tangerang, Tangerang Selatan, dan Bekasi.
 
 ## Services
-- Website Development
+- Website Company Profile
+- Landing Page
+- Website Custom
+- Toko Online
 - Web Application Development
-- Onlineshop
-- Business Email
-- Web Security
-- Website Maintenance
+- Optimasi Performa Website
+- Keamanan Website
+- Maintenance Website
+
+## Contact
+- Website: https://www.omyweb.my.id/
+- Email: tentangsaya78@gmail.com
+- WhatsApp: https://wa.me/6289636192223
 
 ## Main Pages
-- [Home](https://domainkamu.com/)
-- [Services](https://domainkamu.com/layanan)
-- [Portfolio](https://domainkamu.com/portofolio)
-- [About](https://domainkamu.com/tentang-kami)
-- [Contact](https://domainkamu.com/contact)
+- [Home](https://www.omyweb.my.id/)
+- [Jasa Pembuatan Website](https://www.omyweb.my.id/jasa-pembuatan-website/)
+- [Portfolio Project](https://www.omyweb.my.id/project/)
+- [Blog](https://www.omyweb.my.id/blog/)
+- [Tentang Omyweb](https://www.omyweb.my.id/about/)
+- [Kontak](https://www.omyweb.my.id/contact/)

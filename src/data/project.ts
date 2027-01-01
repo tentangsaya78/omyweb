@@ -8,6 +8,7 @@ export interface Project {
   href: string;
   image: string;
   pagespeed: string; // kosongkan jika belum ada
+  caseStudyHref?: string;
 }
 
 export const projects: Project[] = [
@@ -22,6 +23,7 @@ export const projects: Project[] = [
     href: "https://7bata.co.id/",
     image: "/porto/7bata.jpeg",
     pagespeed: "91",
+    caseStudyHref: "/project/7bata-contractor/",
   },
   {
     id: "rihat",
@@ -57,6 +59,7 @@ export const projects: Project[] = [
     href: "https://ssdc2026.com/",
     image: "/porto/ssdc.jpeg",
     pagespeed: "97",
+    caseStudyHref: "/project/ssdc-2026/",
   },
   {
     id: "kpim",

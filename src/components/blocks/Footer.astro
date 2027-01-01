@@ -1,13 +1,13 @@
----
+﻿---
 const currentYear = new Date().getFullYear();
 const isHome = Astro.url.pathname === "/";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "Project", href: "/project" },
-  { label: "Blog", href: "/blog" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Project", href: "/project/" },
+  { label: "Blog", href: "/blog/" },
+  { label: "About", href: "/about/" },
+  { label: "Contact", href: "/contact/" },
 ];
 ---
 
@@ -15,8 +15,8 @@ const links = [
   <div class="mx-auto max-w-6xl">
     <div class="flex flex-col justify-between gap-8 border-b border-border/70 pb-8 md:flex-row md:items-center">
       <div>
-  <a href="/" class="flex items-center gap-3" aria-label="Omyweb — Beranda">
-        <img src="/logo.svg" alt="" class="h-9 w-9 object-contain" />
+  <a href="/" class="flex items-center gap-3" aria-label="Omyweb - Beranda">
+        <img src="/logo.svg" alt="Logo Omyweb" class="h-9 w-9 object-contain" />
         <span>
           <span class="block text-sm font-semibold text-foreground">
             Omyweb
@@ -52,6 +52,11 @@ const links = [
               </a>
             </li>
           ))}
+          <li>
+            <a href="/jasa-pembuatan-website/" class="text-xs text-muted-foreground transition hover:text-primary">
+              Jasa Website
+            </a>
+          </li>
         </ul>
       </nav>
     </div>
@@ -62,3 +67,5 @@ const links = [
     </div>
   </div>
 </footer>
+
+

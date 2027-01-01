@@ -1,4 +1,4 @@
----
+﻿---
 import { projects } from "@/data/project";
 import SectionTitle from "@/components/blocks/SectionTitle.astro";
 import Button from "@/components/starwind/button/Button.astro";
@@ -125,7 +125,7 @@ const visibleProjects = limit ? projects.slice(0, limit) : projects;
         alt={`Tampilan website ${project.title}`}
         class="mb-6 aspect-[16/10] w-full rounded-lg object-cover"
       />
-      <p class="mb-2 text-xs text-primary-foreground/75">{project.category} · {project.year}</p>
+      <p class="mb-2 text-xs text-primary-foreground/75">{project.category} Â· {project.year}</p>
       <h2 id="project-detail-title" class="mb-4 text-xl font-medium leading-snug text-primary-foreground">
         {project.title}
       </h2>
@@ -140,14 +140,24 @@ const visibleProjects = limit ? projects.slice(0, limit) : projects;
         <p class="text-xs text-primary-foreground/75">
           PageSpeed <span class="ml-1 font-medium text-primary-foreground">{project.pagespeed || "-"}</span>
         </p>
-        <a
-          href={project.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          class="text-xs text-primary-foreground underline decoration-primary-foreground/40 underline-offset-4 transition hover:decoration-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
-        >
-          Kunjungi website
-        </a>
+        <div class="flex items-center gap-4">
+          {project.caseStudyHref && (
+            <a
+              href={project.caseStudyHref}
+              class="text-xs text-primary-foreground underline decoration-primary-foreground/40 underline-offset-4 transition hover:decoration-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
+            >
+              Lihat studi kasus
+            </a>
+          )}
+          <a
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs text-primary-foreground underline decoration-primary-foreground/40 underline-offset-4 transition hover:decoration-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-foreground"
+          >
+            Kunjungi website
+          </a>
+        </div>
       </div>
     </template>
   ))}
